@@ -20,7 +20,10 @@ interface DataPaginationProps extends PaginationProps {
 }
 
 function DataPagination({ currentPage, pageCount, isText = true, className }: DataPaginationProps) {
-  const { visiblePages, buildUrl, previousPage, nextPage } = usePagination({ currentPage, pageCount });
+  const { visiblePages, buildUrl, previousPage, nextPage } = usePagination({
+    currentPage,
+    pageCount,
+  });
 
   return (
     <Pagination className={cn(className)}>

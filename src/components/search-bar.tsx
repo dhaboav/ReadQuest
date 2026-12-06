@@ -66,7 +66,12 @@ function SearchBar({ className }: { className?: string }) {
                 <XIcon />
               </InputGroupButton>
 
-              <InputGroupButton variant="ghost" aria-label="Search" type="submit" form="search-form">
+              <InputGroupButton
+                variant="ghost"
+                aria-label="Search"
+                type="submit"
+                form="search-form"
+              >
                 <SearchIcon />
               </InputGroupButton>
             </InputGroup>

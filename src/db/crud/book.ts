@@ -15,7 +15,9 @@ export async function getBookStats() {
 
       readingBooks: sum(sql<number>`CASE WHEN ${book.book_status} = 'reading' THEN 1 ELSE 0 END`),
 
-      completedBooks: sum(sql<number>`CASE WHEN ${book.book_status} = 'completed' THEN 1 ELSE 0 END`),
+      completedBooks: sum(
+        sql<number>`CASE WHEN ${book.book_status} = 'completed' THEN 1 ELSE 0 END`,
+      ),
 
       unreadBooks: sum(
         sql<number>`CASE WHEN ${book.book_status} = 'want' OR ${book.book_status} IS NULL THEN 1 ELSE 0 END`,
@@ -40,7 +42,11 @@ export async function getBookRead() {
   };
 }
 
-export async function getBooks(options?: { limit?: number; where?: SQL; order?: SQL }): Promise<Book[]> {
+export async function getBooks(options?: {
+  limit?: number;
+  where?: SQL;
+  order?: SQL;
+}): Promise<Book[]> {
   const { limit, where, order } = options ?? {};
 
   let query = db
@@ -64,7 +70,7 @@ export async function getBooks(options?: { limit?: number; where?: SQL; order?: 
 
   const result = await query;
 
-  return result.map(({ book: { author_id, genre_id, ...book }, ...relations }) => ({
+  return result.map(({ book: { ...book }, ...relations }) => ({
     ...book,
     ...relations,
   }));

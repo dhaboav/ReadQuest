@@ -54,14 +54,21 @@ export function ReadingGoal() {
               outerRadius={65}
               barSize={12}
             >
-              <PolarAngleAxis type="number" domain={[0, targetBooks]} dataKey="books" tick={false} />
+              <PolarAngleAxis
+                type="number"
+                domain={[0, targetBooks]}
+                dataKey="books"
+                tick={false}
+              />
 
               <RadialBar dataKey="books" background cornerRadius={10} />
             </RadialBarChart>
           </ChartContainer>
 
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="text-2xl font-bold">{isLoading ? '...' : isError ? '—' : `${percentage}%`}</span>
+            <span className="text-2xl font-bold">
+              {isLoading ? '...' : isError ? '—' : `${percentage}%`}
+            </span>
             <span className="text-tiny text-muted-foreground">Completed</span>
           </div>
         </div>

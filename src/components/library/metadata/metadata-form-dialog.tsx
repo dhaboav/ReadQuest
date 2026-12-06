@@ -47,7 +47,11 @@ interface MetadataFormDialogProps {
 // COMPONENT
 // ==========================================
 
-export function MetadataFormDialog({ entityType, initialData, onSubmitAction }: MetadataFormDialogProps) {
+export function MetadataFormDialog({
+  entityType,
+  initialData,
+  onSubmitAction,
+}: MetadataFormDialogProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const isEditing = Boolean(initialData);
@@ -113,7 +117,8 @@ export function MetadataFormDialog({ entityType, initialData, onSubmitAction }: 
             {formActionTitle} {entityType}
           </DialogTitle>
           <DialogDescription>
-            Provide the necessary details for this {entityType}. Make sure all required fields are filled out.
+            Provide the necessary details for this {entityType}. Make sure all required fields are
+            filled out.
           </DialogDescription>
         </DialogHeader>
 

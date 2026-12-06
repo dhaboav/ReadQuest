@@ -55,7 +55,7 @@ export async function deleteGenre(id: number) {
   try {
     await db.delete(genre).where(eq(genre.id, id));
     return { success: true, message: 'Genre deleted successfully.' };
-  } catch (error) {
+  } catch {
     return { success: false, message: 'Failed to delete genre.' };
   }
 }

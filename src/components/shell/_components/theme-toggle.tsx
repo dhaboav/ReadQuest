@@ -12,7 +12,10 @@ export function ThemeToggle() {
   return (
     <SidebarMenu>
       <SidebarMenuItem>
-        <SidebarMenuButton tooltip="Switch Mode" onClick={() => setTheme(isDark ? 'light' : 'dark')}>
+        <SidebarMenuButton
+          tooltip="Switch Mode"
+          onClick={() => setTheme(isDark ? 'light' : 'dark')}
+        >
           <SunIcon className="block dark:hidden" />
           <MoonIcon className="hidden dark:block" />
           <span>Switch Mode</span>

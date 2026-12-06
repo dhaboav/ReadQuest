@@ -18,7 +18,7 @@ function usePagination({ currentPage, pageCount }: PaginationProps) {
     }
 
     let startPage = Math.max(1, currentPage - 2);
-    let endPage = Math.min(pageCount, startPage + 4);
+    const endPage = Math.min(pageCount, startPage + 4);
     if (endPage - startPage < 4) {
       startPage = Math.max(1, endPage - 4);
     }

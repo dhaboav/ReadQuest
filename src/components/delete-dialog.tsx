@@ -43,7 +43,7 @@ export function DeleteDialog({
   const open = controlledOpen ?? internalOpen;
   const onOpenChange = controlledOnOpenChange ?? setInternalOpen;
 
-  const [_, formAction, isPending] = useActionState(async () => {
+  const [, formAction, isPending] = useActionState(async () => {
     try {
       const response = await onDeleteAction();
 
@@ -86,8 +86,8 @@ export function DeleteDialog({
           <AlertDialogTitle>Delete {entityType}?</AlertDialogTitle>
           <AlertDialogDescription>
             This action cannot be undone. This will permanently delete the selected{' '}
-            <span className="text-foreground font-semibold">{entityType}</span> and remove its data from our
-            servers.
+            <span className="text-foreground font-semibold">{entityType}</span> and remove its data
+            from our servers.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -96,7 +96,12 @@ export function DeleteDialog({
           </AlertDialogCancel>
 
           <form action={formAction}>
-            <AlertDialogAction type="submit" variant="destructive" disabled={isPending} className="w-full">
+            <AlertDialogAction
+              type="submit"
+              variant="destructive"
+              disabled={isPending}
+              className="w-full"
+            >
               {isPending && <Spinner data-icon="inline-start" />}
               Delete
             </AlertDialogAction>

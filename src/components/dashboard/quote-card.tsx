@@ -7,8 +7,8 @@ export function QuoteCard() {
         <p className="text-muted-foreground text-sm font-semibold">Quote</p>
 
         <blockquote className="text-sm leading-relaxed">
-          "This world is too big, but we are all minor characters… I will work hard! I will definitely do my
-          best!"
+          "This world is too big, but we are all minor characters… I will work hard! I will
+          definitely do my best!"
         </blockquote>
 
         <p className="text-muted-foreground text-xs">— Fang Yuan</p>

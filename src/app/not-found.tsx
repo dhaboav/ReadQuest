@@ -13,7 +13,8 @@ export default function NotFound() {
           <h1 className="text-destructive mb-4 text-8xl font-bold tracking-tight">404</h1>
           <p className="mb-4 text-4xl font-bold tracking-tight text-white">Page not found.</p>
           <p className="text-minor mb-4 text-lg font-light text-white">
-            Oops! Page not found. We cant seem to find the page you are looking for. Go back to home.
+            Oops! Page not found. We cant seem to find the page you are looking for. Go back to
+            home.
           </p>
           <Link href="/" className={buttonVariants({ size: 'lg' })}>
             Back to Homepage

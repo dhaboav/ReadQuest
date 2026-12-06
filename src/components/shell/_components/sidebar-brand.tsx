@@ -4,7 +4,12 @@ import { PanelRightClose, PanelRightIcon, PanelRightOpenIcon, XIcon } from 'luci
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
-import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from '@/components/ui/sidebar';
+import {
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  useSidebar,
+} from '@/components/ui/sidebar';
 
 export function SidebarBrand() {
   const { toggleSidebar, state } = useSidebar();

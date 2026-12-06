@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import { EllipsisVerticalIcon, PencilIcon, TrashIcon } from 'lucide-react';
+import { EllipsisVerticalIcon, EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
 import { useRef, useState } from 'react';
 
 import { DeleteDialog } from '@/components/delete-dialog';
@@ -86,6 +86,10 @@ export function BookCard({ book }: { book: Book }) {
               />
 
               <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={() => console.log('detail')}>
+                  <EyeIcon />
+                  Detail
+                </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => editDialogRef.current?.openDialog()}>
                   <PencilIcon />
                   Update
@@ -103,7 +107,9 @@ export function BookCard({ book }: { book: Book }) {
         <div className="flex min-w-0 flex-col gap-3 pt-2">
           {/* Book Title & Author */}
           <div className="space-y-1">
-            <h2 className="line-clamp-2 text-base leading-snug font-bold tracking-tight">{book.title}</h2>
+            <h2 className="line-clamp-2 text-base leading-snug font-bold tracking-tight">
+              {book.title}
+            </h2>
 
             <p className="text-muted-foreground line-clamp-1 text-sm">{book.author?.name}</p>
           </div>

@@ -5,7 +5,12 @@ import { safeParse } from 'valibot';
 
 import { db } from '@/db/drizzle';
 import { author, book } from '@/db/schema';
-import { AuthorInsert, AuthorUpdate, authorInsertSchema, authorUpdateSchema } from '@/db/validators/author';
+import {
+  AuthorInsert,
+  AuthorUpdate,
+  authorInsertSchema,
+  authorUpdateSchema,
+} from '@/db/validators/author';
 
 export async function getAuthors() {
   return await db
@@ -53,7 +58,7 @@ export async function deleteAuthor(id: number) {
   try {
     await db.delete(author).where(eq(author.id, id));
     return { success: true, message: 'Author deleted successfully.' };
-  } catch (error) {
+  } catch {
     return { success: false, message: 'Failed to delete author.' };
   }
 }

@@ -1,13 +1,25 @@
 'use client';
 
-import { Form, Field as FormischField, SubmitHandler, getInput, reset, useForm } from '@formisch/react';
+import {
+  Form,
+  Field as FormischField,
+  SubmitHandler,
+  getInput,
+  reset,
+  useForm,
+} from '@formisch/react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { BookPlusIcon, PencilIcon } from 'lucide-react';
 import { forwardRef, useImperativeHandle, useState } from 'react';
 
 import { BookCover } from '@/components/library/book/book-cover';
 import { getBookFormOptions } from '@/components/library/book/book-form-action';
-import { ComboboxField, InputField, SelectField, TextareaField } from '@/components/shared-form-fields';
+import {
+  ComboboxField,
+  InputField,
+  SelectField,
+  TextareaField,
+} from '@/components/shared-form-fields';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -132,7 +144,8 @@ export const BookFormDialog = forwardRef<BookFormDialogRef, BookFormProps>(funct
 
       toast.add({
         type: response.success ? 'success' : 'error',
-        description: response.message || (response.success ? 'Success saving book.' : 'Failed saving book.'),
+        description:
+          response.message || (response.success ? 'Success saving book.' : 'Failed saving book.'),
       });
 
       if (response.success) {
@@ -177,7 +190,8 @@ export const BookFormDialog = forwardRef<BookFormDialogRef, BookFormProps>(funct
         <DialogHeader>
           <DialogTitle>{formActionTitle} Book</DialogTitle>
           <DialogDescription>
-            Provide the necessary details for this book. Make sure all required fields are filled out.
+            Provide the necessary details for this book. Make sure all required fields are filled
+            out.
           </DialogDescription>
         </DialogHeader>
 
@@ -246,7 +260,13 @@ export const BookFormDialog = forwardRef<BookFormDialogRef, BookFormProps>(funct
                 <div className="grid gap-4 lg:grid-cols-3">
                   <InputField of={form} path="isbn" label="ISBN" placeholder="978..." />
                   <InputField of={form} path="published_year" label="Published" type="number" />
-                  <InputField of={form} path="total_pages" label="Pages" placeholder="365" type="number" />
+                  <InputField
+                    of={form}
+                    path="total_pages"
+                    label="Pages"
+                    placeholder="365"
+                    type="number"
+                  />
                 </div>
 
                 <div className="grid gap-4 lg:grid-cols-2">

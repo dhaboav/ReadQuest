@@ -10,8 +10,21 @@ import { createColumns } from '@/components/library/metadata/table/metadata-colu
 import type { EntityType, MetadataItemTotalBook } from '@/components/library/metadata/types';
 import { features } from '@/components/library/table-features';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
 import { getAuthors } from '@/db/crud/author';
 import { getGenres } from '@/db/crud/genre';
 
