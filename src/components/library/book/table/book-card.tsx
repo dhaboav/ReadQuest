@@ -4,7 +4,8 @@ import { useRef, useState } from 'react';
 
 import { DeleteDialog } from '@/components/delete-dialog';
 import { BookCover } from '@/components/library/book/book-cover';
-import { BookFormDialog, BookFormDialogRef } from '@/components/library/book/book-form-dialog';
+import { BookFormDialog } from '@/components/library/book/form/book-form-dialog';
+import { BookFormDialogRef } from '@/components/library/book/form/types';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {

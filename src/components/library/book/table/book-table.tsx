@@ -15,7 +15,7 @@ import { useState } from 'react';
 
 import { DeleteDialog } from '@/components/delete-dialog';
 import { BookCover } from '@/components/library/book/book-cover';
-import { BookFormDialog } from '@/components/library/book/book-form-dialog';
+import { BookFormDialog } from '@/components/library/book/form/book-form-dialog';
 import { BookCard } from '@/components/library/book/table/book-card';
 import { columns } from '@/components/library/book/table/book-columns';
 import { features } from '@/components/library/table-features';
