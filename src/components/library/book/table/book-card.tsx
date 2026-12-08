@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 
 import { DeleteDialog } from '@/components/delete-dialog';
 import { BookCover } from '@/components/library/book/book-cover';
+import { BookDetail, BookDetailRef } from '@/components/library/book/book-detail';
 import { BookFormDialog } from '@/components/library/book/form/book-form-dialog';
 import { BookFormDialogRef } from '@/components/library/book/form/types';
 import { Badge } from '@/components/ui/badge';
@@ -27,6 +28,7 @@ type BookStatus = keyof typeof statusStyles;
 
 export function BookCard({ book }: { book: Book }) {
   const [deleteOpen, setDeleteOpen] = useState(false);
+  const detailDialogRef = useRef<BookDetailRef>(null);
   const editDialogRef = useRef<BookFormDialogRef>(null);
 
   const pagesPercentage =
@@ -50,6 +52,9 @@ export function BookCard({ book }: { book: Book }) {
         }}
         onSubmitAction={(values) => updateBook(book.id, values)}
       />
+
+      <BookDetail ref={detailDialogRef} book={book} />
+
       <DeleteDialog
         open={deleteOpen}
         onOpenChange={setDeleteOpen}
@@ -87,7 +92,7 @@ export function BookCard({ book }: { book: Book }) {
               />
 
               <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => console.log('detail')}>
+                <DropdownMenuItem onClick={() => detailDialogRef.current?.openDialog()}>
                   <EyeIcon />
                   Detail
                 </DropdownMenuItem>
@@ -106,7 +111,6 @@ export function BookCard({ book }: { book: Book }) {
         </div>
 
         <div className="flex min-w-0 flex-col gap-3 pt-2">
-          {/* Book Title & Author */}
           <div className="space-y-1">
             <h2 className="line-clamp-2 text-base leading-snug font-bold tracking-tight">
               {book.title}
@@ -115,12 +119,10 @@ export function BookCard({ book }: { book: Book }) {
             <p className="text-muted-foreground line-clamp-1 text-sm">{book.author?.name}</p>
           </div>
 
-          {/* Genre */}
           <Badge className="text-foreground bg-input rounded-md px-2.5 py-0.5 text-xs font-medium">
             {book.genre?.name}
           </Badge>
 
-          {/* Reading Progress */}
           <div className="mt-auto space-y-2 pt-1">
             <div className="flex items-center justify-between gap-2 text-xs">
               <span className="text-muted-foreground font-medium">

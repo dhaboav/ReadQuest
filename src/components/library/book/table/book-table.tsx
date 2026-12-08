@@ -15,6 +15,7 @@ import { useState } from 'react';
 
 import { DeleteDialog } from '@/components/delete-dialog';
 import { BookCover } from '@/components/library/book/book-cover';
+import { BookDetail } from '@/components/library/book/book-detail';
 import { BookFormDialog } from '@/components/library/book/form/book-form-dialog';
 import { BookCard } from '@/components/library/book/table/book-card';
 import { columns } from '@/components/library/book/table/book-columns';
@@ -169,6 +170,7 @@ function BookList({ books }: { books: Book[] }) {
 
                   {/* Actions */}
                   <TableCell className="text-center">
+                    <BookDetail showIcon={true} book={book} />
                     <BookFormDialog
                       showIcon={true}
                       initialData={{

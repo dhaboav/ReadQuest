@@ -43,11 +43,7 @@ export const bookFormSchema = v.pipe(
       v.optional(
         v.union([
           v.literal(''),
-          v.pipe(
-            v.string(),
-            v.minLength(20, 'Description must be at least 20 characters.'),
-            v.maxLength(100, 'Description must be at most 100 characters.'),
-          ),
+          v.pipe(v.string(), v.minLength(20, 'Description must be at least 20 characters.')),
         ]),
         '',
       ),

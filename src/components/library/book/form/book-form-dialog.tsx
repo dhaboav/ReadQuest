@@ -77,7 +77,7 @@ export function BookFormDialog({
 
       <DialogContent
         showCloseButton={false}
-        className="max-h-[85vh] overflow-y-auto lg:max-h-[95vh] lg:max-w-xl"
+        className="max-h-[85vh] overflow-y-auto md:max-w-2xl lg:max-w-4xl"
       >
         <DialogHeader>
           <DialogTitle>{formActionTitle} Book</DialogTitle>
@@ -96,11 +96,11 @@ export function BookFormDialog({
 
         {!isLoadingOptions && (
           <Form id={formHtmlId} of={form} onSubmit={handleFormSubmit} className="my-4 space-y-2">
-            <div className="grid gap-4 lg:grid-cols-4">
+            <div className="grid gap-4 md:grid-cols-4">
               <FormischField of={form} path={['cover_img']}>
                 {(field) => (
                   <Field data-invalid={field.errors !== null}>
-                    <div className="h-40 shrink-0">
+                    <div className="aspect-2/3 max-h-100 shrink-0">
                       <BookCover image={field.input} />
                     </div>
 
@@ -130,10 +130,10 @@ export function BookFormDialog({
                 )}
               </FormischField>
 
-              <div className="grid gap-4 lg:col-span-3">
+              <div className="grid gap-4 md:col-span-3">
                 <InputField of={form} path="title" label="Title" placeholder="Book Title" />
 
-                <div className="grid gap-4 lg:grid-cols-2">
+                <div className="grid gap-4 md:grid-cols-2">
                   <ComboboxField
                     of={form}
                     path="author_id"
@@ -151,7 +151,7 @@ export function BookFormDialog({
                   />
                 </div>
 
-                <div className="grid gap-4 lg:grid-cols-3">
+                <div className="grid gap-4 md:grid-cols-3">
                   <InputField of={form} path="isbn" label="ISBN" placeholder="978..." />
                   <InputField of={form} path="published_year" label="Published" type="number" />
                   <InputField
