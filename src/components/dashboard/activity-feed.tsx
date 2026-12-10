@@ -6,7 +6,7 @@ import { book } from '@/db/schema';
 import { Book } from '@/db/validators/book';
 
 function ActivityItem({ book }: { book: Book }) {
-  const formattedDate = book.updated_at.toLocaleDateString('en-US', {
+  const formattedDate = book.updatedAt.toLocaleDateString('en-US', {
     month: 'short',
     day: '2-digit',
   });
@@ -29,7 +29,7 @@ function ActivityItem({ book }: { book: Book }) {
         variant="secondary"
         className="text-tiny h-6 w-22 justify-center rounded-full font-medium whitespace-nowrap"
       >
-        {book.book_status ?? 'no status'}
+        {book.bookStatus ?? 'no status'}
       </Badge>
     </div>
   );
@@ -38,7 +38,7 @@ function ActivityItem({ book }: { book: Book }) {
 export async function ActivityFeed() {
   const books = await getBooks({
     limit: 5,
-    order: desc(book.updated_at),
+    order: desc(book.updatedAt),
   });
 
   return (

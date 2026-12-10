@@ -1,31 +1,33 @@
 import { defineRelations } from 'drizzle-orm';
-import { integer, pgTable, text, timestamp, varchar } from 'drizzle-orm/pg-core';
+import { integer, pgTable, snakeCase, text, timestamp, varchar } from 'drizzle-orm/pg-core';
 
 // Helper func
 const timestamps = {
-  created_at: timestamp({ withTimezone: true }).defaultNow().notNull(),
-  updated_at: timestamp({ withTimezone: true })
+  createdAt: timestamp({ withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp({ withTimezone: true })
     .defaultNow()
     .$onUpdate(() => new Date())
     .notNull(),
 };
 
 // Table Definition
-export const book = pgTable('book', {
+export const book = snakeCase.table('book', {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
-  title: text().notNull(),
+  title: varchar({ length: 255 }).notNull(),
   isbn: varchar({ length: 13 }).notNull().unique(),
-  cover_img: text(),
-  author_id: integer()
+  coverImg: text(),
+  authorId: integer()
     .references(() => author.id)
     .notNull(),
-  genre_id: integer()
+  genreId: integer()
     .references(() => genre.id)
     .notNull(),
-  total_pages: integer().notNull(),
-  published_year: integer().notNull(),
-  book_status: text(),
-  current_page: integer(),
+  totalPages: integer().notNull(),
+  publisher: text(),
+  publishedYear: integer().notNull(),
+  language: text(),
+  bookStatus: text(),
+  currentPage: integer(),
   description: text(),
   ...timestamps,
 });
@@ -44,11 +46,11 @@ export const genre = pgTable('genre', {
 export const relations = defineRelations({ book, author, genre }, (r) => ({
   book: {
     author: r.one.author({
-      from: r.book.author_id,
+      from: r.book.authorId,
       to: r.author.id,
     }),
     genre: r.one.genre({
-      from: r.book.genre_id,
+      from: r.book.genreId,
       to: r.genre.id,
     }),
   },

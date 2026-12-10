@@ -46,12 +46,12 @@ const statusConfig = {
 export function BookDetail({ ref, book, showIcon = false }: BookDetailProps) {
   const [open, setOpen] = useState(false);
 
-  const status = book.book_status
-    ? statusConfig[book.book_status as keyof typeof statusConfig]
+  const status = book.bookStatus
+    ? statusConfig[book.bookStatus as keyof typeof statusConfig]
     : null;
 
   const pagesPercentage =
-    book.total_pages > 0 ? Math.round(((book.current_page ?? 0) / book.total_pages) * 100) : 0;
+    book.totalPages > 0 ? Math.round(((book.currentPage ?? 0) / book.totalPages) * 100) : 0;
 
   useImperativeHandle(ref, () => ({
     openDialog: () => setOpen(true),
@@ -78,7 +78,7 @@ export function BookDetail({ ref, book, showIcon = false }: BookDetailProps) {
         <div className="flex flex-col gap-4">
           <section className="grid gap-4 md:grid-cols-4 lg:grid-cols-6">
             <div className="shrink-0">
-              <BookCover image={book.cover_img} />
+              <BookCover image={book.coverImg} />
             </div>
 
             <div className="space-y-4 md:col-span-3 lg:col-span-5">
@@ -100,7 +100,7 @@ export function BookDetail({ ref, book, showIcon = false }: BookDetailProps) {
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-muted-foreground font-medium">Reading Progress</span>
                   <span className="text-muted-foreground font-semibold">
-                    {book.current_page} / {book.total_pages} pages • {pagesPercentage}%
+                    {book.currentPage} / {book.totalPages} pages • {pagesPercentage}%
                   </span>
                 </div>
 
@@ -118,11 +118,11 @@ export function BookDetail({ ref, book, showIcon = false }: BookDetailProps) {
             <h2 className="text-xl leading-7 font-semibold tracking-[-0.01em]">Book Metadata</h2>
 
             <Card className="bg-input grid grid-cols-2 p-4 md:grid-cols-3 lg:grid-cols-5">
-              <BookMetadata label="Publisher" value={null} />
-              <BookMetadata label="Publication Year" value={book.published_year} />
+              <BookMetadata label="Publisher" value={book.publisher} />
+              <BookMetadata label="Publication Year" value={book.publishedYear} />
               <BookMetadata label="ISBN" value={book.isbn} />
-              <BookMetadata label="Page Count" value={book.total_pages} />
-              <BookMetadata label="Language" value={null} />
+              <BookMetadata label="Page Count" value={book.totalPages} />
+              <BookMetadata label="Language" value={book.language} />
             </Card>
           </section>
 

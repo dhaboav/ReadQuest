@@ -44,11 +44,11 @@ import type { Book } from '@/db/validators/book';
 const SortOptions = [
   { label: 'Name A-Z', columnId: 'title', isDesc: false },
   { label: 'Name Z-A', columnId: 'title', isDesc: true },
-  { label: 'Newest', columnId: 'created_at', isDesc: true },
-  { label: 'Oldest', columnId: 'created_at', isDesc: false },
+  { label: 'Newest', columnId: 'createdAt', isDesc: true },
+  { label: 'Oldest', columnId: 'createdAt', isDesc: false },
 ] as const;
 
-const BOOK_STATUS = [
+const BOOKSTATUS = [
   { label: 'All', value: null },
   { label: 'Plan to Read', value: 'want' },
   { label: 'Reading', value: 'reading' },
@@ -107,8 +107,8 @@ function BookList({ books }: { books: Book[] }) {
           <TableBody>
             {books.map((book) => {
               const progress =
-                book.total_pages > 0
-                  ? Math.min(100, Math.round(((book.current_page ?? 0) / book.total_pages) * 100))
+                book.totalPages > 0
+                  ? Math.min(100, Math.round(((book.currentPage ?? 0) / book.totalPages) * 100))
                   : 0;
 
               return (
@@ -118,7 +118,7 @@ function BookList({ books }: { books: Book[] }) {
                     <div className="flex items-center gap-3">
                       {/* Cover */}
                       <div className="h-16 w-11 shrink-0 overflow-hidden rounded-md">
-                        <BookCover image={book.cover_img} />
+                        <BookCover image={book.coverImg} />
                       </div>
 
                       <div className="flex flex-col gap-1">
@@ -136,15 +136,15 @@ function BookList({ books }: { books: Book[] }) {
 
                   {/* Status */}
                   <TableCell>
-                    {book.book_status && (
+                    {book.bookStatus && (
                       <Badge
                         variant="outline"
                         className={cn(
                           'rounded-full px-2 py-0.5 text-xs font-medium',
-                          statusStyles[book.book_status as BookStatus],
+                          statusStyles[book.bookStatus as BookStatus],
                         )}
                       >
-                        {book.book_status}
+                        {book.bookStatus}
                       </Badge>
                     )}
                   </TableCell>
@@ -154,7 +154,7 @@ function BookList({ books }: { books: Book[] }) {
                     <div className="flex flex-col gap-1.5">
                       <div className="flex justify-between text-xs">
                         <span className="text-muted-foreground">
-                          {book.current_page ?? 0}/{book.total_pages} pages
+                          {book.currentPage ?? 0}/{book.totalPages} pages
                         </span>
                         <span className="text-primary font-semibold">{progress}%</span>
                       </div>
@@ -176,13 +176,13 @@ function BookList({ books }: { books: Book[] }) {
                       initialData={{
                         isbn: book.isbn,
                         title: book.title,
-                        cover_img: book.cover_img,
-                        author_id: book.author?.id,
-                        genre_id: book.genre?.id,
-                        published_year: book.published_year,
-                        total_pages: book.total_pages,
-                        book_status: book.book_status,
-                        current_page: book.current_page,
+                        coverImg: book.coverImg,
+                        authorId: book.author.id,
+                        genreId: book.genre.id,
+                        publishedYear: book.publishedYear,
+                        totalPages: book.totalPages,
+                        bookStatus: book.bookStatus,
+                        currentPage: book.currentPage,
                         description: book.description,
                       }}
                       onSubmitAction={(values) => updateBook(book.id, values)}
@@ -205,7 +205,7 @@ function BookList({ books }: { books: Book[] }) {
 }
 
 export function BookTable({ initialData, className }: DataTableProps) {
-  const [sorting, setSorting] = useState<SortingState>([{ id: 'created_at', desc: true }]);
+  const [sorting, setSorting] = useState<SortingState>([{ id: 'createdAt', desc: true }]);
 
   const { data } = useQuery({
     queryKey: ['books'],
@@ -224,7 +224,7 @@ export function BookTable({ initialData, className }: DataTableProps) {
 
   const rows = table.getRowModel().rows;
   const isEmpty = rows.length === 0;
-  const statusColumn = table.getColumn('book_status');
+  const statusColumn = table.getColumn('bookStatus');
   const selectedSort = SortOptions.find((option) =>
     sorting.some((s) => s.id === option.columnId && s.desc === option.isDesc),
   );
@@ -253,7 +253,7 @@ export function BookTable({ initialData, className }: DataTableProps) {
         <div className="flex w-full flex-col gap-1 md:w-fit md:flex-row">
           <div className="flex w-full gap-1 md:flex-row">
             <Select
-              items={BOOK_STATUS.map((option) => ({
+              items={BOOKSTATUS.map((option) => ({
                 ...option,
                 value: option.value ?? 'all',
               }))}
@@ -268,7 +268,7 @@ export function BookTable({ initialData, className }: DataTableProps) {
               </SelectTrigger>
 
               <SelectContent alignItemWithTrigger={false}>
-                {BOOK_STATUS.map((option) => (
+                {BOOKSTATUS.map((option) => (
                   <SelectItem key={option.label} value={option.value ?? 'all'}>
                     {option.label}
                   </SelectItem>

@@ -1,26 +1,25 @@
 'use server';
 
-import { SQL, count, eq, sql, sum } from 'drizzle-orm';
-import { safeParse } from 'valibot';
+import { SQL, count, eq, getTableColumns, sql, sum } from 'drizzle-orm';
+import { InferInput, safeParse } from 'valibot';
 
 import { db } from '@/db/drizzle';
 import { author, book, genre } from '@/db/schema';
-import { Book, BookFormInput, bookInsertSchema, bookUpdateSchema } from '@/db/validators/book';
+import { Book, bookInsertSchema, bookSchema, bookUpdateSchema } from '@/db/validators/book';
 import { imageDelete, imageRenaming, imageSave } from '@/utils/image-service';
+
+const { authorId, genreId, ...bookColumns } = getTableColumns(book);
 
 export async function getBookStats() {
   const [stats] = await db
     .select({
       totalBooks: count(),
-
-      readingBooks: sum(sql<number>`CASE WHEN ${book.book_status} = 'reading' THEN 1 ELSE 0 END`),
-
+      readingBooks: sum(sql<number>`CASE WHEN ${book.bookStatus} = 'reading' THEN 1 ELSE 0 END`),
       completedBooks: sum(
-        sql<number>`CASE WHEN ${book.book_status} = 'completed' THEN 1 ELSE 0 END`,
+        sql<number>`CASE WHEN ${book.bookStatus} = 'completed' THEN 1 ELSE 0 END`,
       ),
-
       unreadBooks: sum(
-        sql<number>`CASE WHEN ${book.book_status} = 'want' OR ${book.book_status} IS NULL THEN 1 ELSE 0 END`,
+        sql<number>`CASE WHEN ${book.bookStatus} = 'want' OR ${book.bookStatus} IS NULL THEN 1 ELSE 0 END`,
       ),
     })
     .from(book);
@@ -34,7 +33,7 @@ export async function getBookRead() {
       currentBooks: count(),
     })
     .from(book)
-    .where(eq(book.book_status, 'completed'));
+    .where(eq(book.bookStatus, 'completed'));
 
   return {
     currentBooks: result.currentBooks,
@@ -52,8 +51,8 @@ export async function getBooks(options?: {
   let query = db
     .select()
     .from(book)
-    .leftJoin(genre, eq(book.genre_id, genre.id))
-    .leftJoin(author, eq(book.author_id, author.id))
+    .innerJoin(genre, eq(genreId, genre.id))
+    .innerJoin(author, eq(authorId, author.id))
     .$dynamic();
 
   if (where) {
@@ -79,28 +78,20 @@ export async function getBooks(options?: {
 export async function getBookById(bookId: number) {
   const [result] = await db
     .select({
-      id: book.id,
-      title: book.title,
-      isbn: book.isbn,
-      coverImg: book.cover_img,
+      ...bookColumns,
       authorName: author.name,
       genreName: genre.name,
-      totalPages: book.total_pages,
-      publishedYear: book.published_year,
-      bookStatus: book.book_status,
-      currentPage: book.current_page,
-      description: book.description,
     })
     .from(book)
-    .leftJoin(author, eq(book.author_id, author.id))
-    .leftJoin(genre, eq(book.genre_id, genre.id))
+    .innerJoin(author, eq(authorId, author.id))
+    .innerJoin(genre, eq(genreId, genre.id))
     .where(eq(book.id, bookId));
 
   return { data: result ?? null };
 }
 
-export async function addBook(bookFormData: BookFormInput) {
-  const image = bookFormData.cover_img;
+export async function addBook(bookFormData: InferInput<typeof bookSchema>) {
+  const image = bookFormData.coverImg;
   let filename: string | null = null;
   let savedFilename: string | null = null;
 
@@ -113,7 +104,7 @@ export async function addBook(bookFormData: BookFormInput) {
 
   const parsed = safeParse(bookInsertSchema, {
     ...bookFormData,
-    cover_img: filename,
+    coverImg: filename,
   });
   if (!parsed.success) return { success: false, message: 'Please enter a valid input.' };
 
@@ -142,9 +133,9 @@ export async function addBook(bookFormData: BookFormInput) {
   }
 }
 
-export async function updateBook(id: number, bookFormData: BookFormInput) {
-  const image = bookFormData.cover_img;
-  let cover_img = image;
+export async function updateBook(id: number, bookFormData: InferInput<typeof bookSchema>) {
+  const image = bookFormData.coverImg;
+  let coverImg = image;
   let newFilename: string | null = null;
 
   /// Generate filename in case of book cover update
@@ -154,12 +145,12 @@ export async function updateBook(id: number, bookFormData: BookFormInput) {
     if (!newFilename) {
       return { success: false, message: 'Unsupported image type.' };
     }
-    cover_img = newFilename;
+    coverImg = newFilename;
   }
 
   const parsed = safeParse(bookUpdateSchema, {
     ...bookFormData,
-    cover_img,
+    coverImg,
   });
 
   if (!parsed.success) {
@@ -170,7 +161,7 @@ export async function updateBook(id: number, bookFormData: BookFormInput) {
 
   try {
     const [existingBook] = await db
-      .select({ cover_img: book.cover_img })
+      .select({ coverImg: book.coverImg })
       .from(book)
       .where(eq(book.id, id))
       .limit(1);
@@ -192,11 +183,11 @@ export async function updateBook(id: number, bookFormData: BookFormInput) {
     await db.update(book).set(parsed.output).where(eq(book.id, id));
 
     // Automatic deleted old one when db success
-    if (savedFilename && existingBook.cover_img && existingBook.cover_img !== savedFilename) {
-      const deleted = await imageDelete(existingBook.cover_img);
+    if (savedFilename && existingBook.coverImg && existingBook.coverImg !== savedFilename) {
+      const deleted = await imageDelete(existingBook.coverImg);
 
       if (!deleted) {
-        console.error('Failed to delete old cover:', existingBook.cover_img);
+        console.error('Failed to delete old cover:', existingBook.coverImg);
       }
     }
 
@@ -215,7 +206,7 @@ export async function updateBook(id: number, bookFormData: BookFormInput) {
 export async function deleteBook(id: number) {
   try {
     const [existingBook] = await db
-      .select({ cover_img: book.cover_img })
+      .select({ coverImg: book.coverImg })
       .from(book)
       .where(eq(book.id, id))
       .limit(1);
@@ -226,11 +217,11 @@ export async function deleteBook(id: number) {
     await db.delete(book).where(eq(book.id, id));
 
     // Delete book cover.
-    if (existingBook.cover_img) {
-      const deleted = await imageDelete(existingBook.cover_img);
+    if (existingBook.coverImg) {
+      const deleted = await imageDelete(existingBook.coverImg);
 
       if (!deleted) {
-        console.error('Failed to delete cover image:', existingBook.cover_img);
+        console.error('Failed to delete cover image:', existingBook.coverImg);
       }
     }
     return { success: true, message: 'Book deleted successfully.' };

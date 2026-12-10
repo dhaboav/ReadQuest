@@ -1,9 +1,10 @@
 import { SubmitHandler, getInput, reset, useForm } from '@formisch/react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
+import { InferInput } from 'valibot';
 
 import { toast } from '@/components/ui/toast';
-import { BookFormInput, bookFormSchema } from '@/db/validators/book';
+import { bookSchema } from '@/db/validators/book';
 
 import { getBookFormOptions } from './actions';
 import { BookFormDialogProps } from './types';
@@ -15,7 +16,7 @@ interface OptionItem {
 }
 
 interface UseBookFormProps {
-  initialData?: BookFormInput;
+  initialData?: InferInput<typeof bookSchema>;
   onSubmitAction: BookFormDialogProps['onSubmitAction'];
   onSuccess: () => void;
 }
@@ -32,23 +33,23 @@ export function useBookForm({ initialData, onSubmitAction, onSuccess }: UseBookF
   const formHtmlId = `${formActionTitle.toLowerCase()}-book-form`;
 
   const form = useForm({
-    schema: bookFormSchema,
+    schema: bookSchema,
     initialInput: {
       title: initialData?.title ?? '',
       isbn: initialData?.isbn ?? '',
-      cover_img: initialData?.cover_img ?? '',
-      author_id: initialData?.author_id ?? '',
-      genre_id: initialData?.genre_id ?? '',
-      total_pages: initialData?.total_pages ?? 1,
-      published_year: initialData?.published_year ?? CURRENT_YEAR,
-      book_status: initialData?.book_status ?? null,
-      current_page: initialData?.current_page ?? null,
+      coverImg: initialData?.coverImg ?? '',
+      authorId: initialData?.authorId,
+      genreId: initialData?.genreId,
+      totalPages: initialData?.totalPages ?? 1,
+      publishedYear: initialData?.publishedYear ?? CURRENT_YEAR,
+      bookStatus: initialData?.bookStatus ?? null,
+      currentPage: initialData?.currentPage ?? null,
       description: initialData?.description ?? '',
     },
   });
 
   const bookStatus = getInput(form, {
-    path: ['book_status'],
+    path: ['bookStatus'],
   });
 
   async function handleOpenChange(nextOpen: boolean) {
@@ -87,7 +88,7 @@ export function useBookForm({ initialData, onSubmitAction, onSuccess }: UseBookF
     },
   });
 
-  const handleFormSubmit: SubmitHandler<typeof bookFormSchema> = async (values) => {
+  const handleFormSubmit: SubmitHandler<typeof bookSchema> = async (values) => {
     try {
       const response = await mutation.mutateAsync(values);
 

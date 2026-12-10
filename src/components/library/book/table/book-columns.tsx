@@ -14,11 +14,11 @@ export const columns = columnHelper.columns([
   columnHelper.accessor('genre.name', {
     id: 'genre.name',
   }),
-  columnHelper.accessor('book_status', {
-    id: 'book_status',
+  columnHelper.accessor('bookStatus', {
+    id: 'bookStatus',
   }),
-  columnHelper.accessor('created_at', {
-    id: 'created_at',
+  columnHelper.accessor('createdAt', {
+    id: 'createdAt',
     sortFn: 'datetime',
   }),
 ]);

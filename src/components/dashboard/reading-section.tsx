@@ -18,13 +18,13 @@ import { Book } from '@/db/validators/book';
 
 function ReadingCard({ book }: { book: Book }) {
   const pagesPercentage =
-    book.total_pages > 0 ? Math.round(((book.current_page ?? 0) / book.total_pages) * 100) : 0;
+    book.totalPages > 0 ? Math.round(((book.currentPage ?? 0) / book.totalPages) * 100) : 0;
 
   return (
     <Card className="flex w-full min-w-0 p-4">
       <div className="flex flex-row items-center gap-3">
         <div className="h-24 w-16 shrink-0 overflow-hidden rounded-md">
-          <BookCover image={book.cover_img} />
+          <BookCover image={book.coverImg} />
         </div>
 
         <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -34,7 +34,7 @@ function ReadingCard({ book }: { book: Book }) {
           </div>
 
           <span className="text-muted-foreground truncate text-xs">
-            {book.genre?.name} ⦁ {book.published_year}
+            {book.genre?.name} ⦁ {book.publishedYear}
           </span>
         </div>
       </div>
@@ -42,7 +42,7 @@ function ReadingCard({ book }: { book: Book }) {
       <div className="mt-auto space-y-2 pt-1">
         <div className="flex items-center justify-between gap-2 text-xs">
           <span className="text-muted-foreground font-medium">
-            {book.current_page ?? 0} / {book.total_pages} Pgs
+            {book.currentPage ?? 0} / {book.totalPages} Pgs
           </span>
 
           <span className="text-primary font-semibold">{pagesPercentage}%</span>
@@ -62,8 +62,8 @@ function ReadingCard({ book }: { book: Book }) {
 export async function ReadingSection() {
   const books = await getBooks({
     limit: 10,
-    where: eq(book.book_status, 'reading'),
-    order: desc(book.created_at),
+    where: eq(book.bookStatus, 'reading'),
+    order: desc(book.createdAt),
   });
 
   return (

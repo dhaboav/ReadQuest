@@ -15,7 +15,7 @@ export async function getGenres() {
       totalBooks: count(book.id),
     })
     .from(genre)
-    .leftJoin(book, eq(book.genre_id, genre.id))
+    .leftJoin(book, eq(book.genreId, genre.id))
     .groupBy(genre.id);
 }
 

@@ -32,7 +32,7 @@ export function BookCard({ book }: { book: Book }) {
   const editDialogRef = useRef<BookFormDialogRef>(null);
 
   const pagesPercentage =
-    book.total_pages > 0 ? Math.round(((book.current_page ?? 0) / book.total_pages) * 100) : 0;
+    book.totalPages > 0 ? Math.round(((book.currentPage ?? 0) / book.totalPages) * 100) : 0;
 
   return (
     <>
@@ -41,13 +41,15 @@ export function BookCard({ book }: { book: Book }) {
         initialData={{
           isbn: book.isbn,
           title: book.title,
-          cover_img: book.cover_img,
-          author_id: book.author?.id,
-          genre_id: book.genre?.id,
-          published_year: book.published_year,
-          total_pages: book.total_pages,
-          book_status: book.book_status,
-          current_page: book.current_page,
+          coverImg: book.coverImg,
+          authorId: book.author.id,
+          genreId: book.genre.id,
+          publisher: book.publisher,
+          publishedYear: book.publishedYear,
+          language: book.language,
+          totalPages: book.totalPages,
+          bookStatus: book.bookStatus,
+          currentPage: book.currentPage,
           description: book.description,
         }}
         onSubmitAction={(values) => updateBook(book.id, values)}
@@ -65,15 +67,15 @@ export function BookCard({ book }: { book: Book }) {
 
       <article className="border-ring hover:border-primary flex flex-col justify-between rounded-lg border p-3">
         <div className="bg-surface relative aspect-2/3 w-full overflow-hidden rounded-lg">
-          <BookCover image={book.cover_img} />
-          {book.book_status && (
+          <BookCover image={book.coverImg} />
+          {book.bookStatus && (
             <Badge
               className={cn(
                 'bg-surface! absolute top-2 left-2 rounded-full px-2 py-0.5 text-xs font-medium',
-                statusStyles[book.book_status as BookStatus],
+                statusStyles[book.bookStatus as BookStatus],
               )}
             >
-              {book.book_status}
+              {book.bookStatus}
             </Badge>
           )}
           <div className="absolute top-2 right-2">
@@ -116,17 +118,17 @@ export function BookCard({ book }: { book: Book }) {
               {book.title}
             </h2>
 
-            <p className="text-muted-foreground line-clamp-1 text-sm">{book.author?.name}</p>
+            <p className="text-muted-foreground line-clamp-1 text-sm">{book.author.name}</p>
           </div>
 
           <Badge className="text-foreground bg-input rounded-md px-2.5 py-0.5 text-xs font-medium">
-            {book.genre?.name}
+            {book.genre.name}
           </Badge>
 
           <div className="mt-auto space-y-2 pt-1">
             <div className="flex items-center justify-between gap-2 text-xs">
               <span className="text-muted-foreground font-medium">
-                {book.current_page ?? 0} / {book.total_pages} Pgs
+                {book.currentPage ?? 0} / {book.totalPages} Pgs
               </span>
 
               <span className="text-primary font-semibold">{pagesPercentage}%</span>

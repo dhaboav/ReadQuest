@@ -1,6 +1,7 @@
 import { Ref } from 'react';
+import { InferInput, InferOutput } from 'valibot';
 
-import { BookFormInput, BookFormOutput } from '@/db/validators/book';
+import { bookSchema } from '@/db/validators/book';
 
 export interface BookFormDialogRef {
   openDialog: () => void;
@@ -8,9 +9,11 @@ export interface BookFormDialogRef {
 
 export interface BookFormDialogProps {
   ref?: Ref<BookFormDialogRef>;
-  initialData?: BookFormInput;
+  initialData?: InferInput<typeof bookSchema>;
   showIcon?: boolean;
-  onSubmitAction: (values: BookFormOutput) => Promise<{ success?: boolean; message?: string }>;
+  onSubmitAction: (
+    values: InferOutput<typeof bookSchema>,
+  ) => Promise<{ success?: boolean; message?: string }>;
 }
 
 export const BOOK_STATUS = [

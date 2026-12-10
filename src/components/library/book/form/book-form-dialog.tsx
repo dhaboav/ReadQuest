@@ -97,7 +97,7 @@ export function BookFormDialog({
         {!isLoadingOptions && (
           <Form id={formHtmlId} of={form} onSubmit={handleFormSubmit} className="my-4 space-y-2">
             <div className="grid gap-4 md:grid-cols-4">
-              <FormischField of={form} path={['cover_img']}>
+              <FormischField of={form} path={['coverImg']}>
                 {(field) => (
                   <Field data-invalid={field.errors !== null}>
                     <div className="aspect-2/3 max-h-100 shrink-0">
@@ -136,7 +136,7 @@ export function BookFormDialog({
                 <div className="grid gap-4 md:grid-cols-2">
                   <ComboboxField
                     of={form}
-                    path="author_id"
+                    path="authorId"
                     label="Author"
                     items={authorOptions}
                     placeholder="Select an author"
@@ -144,31 +144,43 @@ export function BookFormDialog({
 
                   <ComboboxField
                     of={form}
-                    path="genre_id"
+                    path="genreId"
                     label="Genre"
                     items={genreOptions}
                     placeholder="Select a genre"
                   />
                 </div>
+                <InputField of={form} path="isbn" label="ISBN" placeholder="978..." />
 
                 <div className="grid gap-4 md:grid-cols-3">
-                  <InputField of={form} path="isbn" label="ISBN" placeholder="978..." />
-                  <InputField of={form} path="published_year" label="Published" type="number" />
                   <InputField
                     of={form}
-                    path="total_pages"
+                    path="publisher"
+                    label="Publisher"
+                    placeholder="Publisher"
+                  />
+                  <InputField of={form} path="publishedYear" label="Published" type="number" />
+                  <InputField
+                    of={form}
+                    path="totalPages"
                     label="Pages"
                     placeholder="365"
                     type="number"
                   />
                 </div>
 
-                <div className="grid gap-4 lg:grid-cols-2">
-                  <SelectField of={form} path="book_status" label="Status" items={BOOK_STATUS} />
+                <div className="grid gap-4 lg:grid-cols-3">
+                  <InputField
+                    of={form}
+                    path="language"
+                    label="Language"
+                    placeholder="Book Language"
+                  />
+                  <SelectField of={form} path="bookStatus" label="Status" items={BOOK_STATUS} />
                   {bookStatus === 'reading' && (
                     <InputField
                       of={form}
-                      path="current_page"
+                      path="currentPage"
                       label="Current Page"
                       type="number"
                       placeholder="Enter current page"

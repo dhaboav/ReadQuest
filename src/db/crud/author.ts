@@ -20,7 +20,7 @@ export async function getAuthors() {
       totalBooks: count(book.id),
     })
     .from(author)
-    .leftJoin(book, eq(book.author_id, author.id))
+    .leftJoin(book, eq(book.authorId, author.id))
     .groupBy(author.id);
 }
 
