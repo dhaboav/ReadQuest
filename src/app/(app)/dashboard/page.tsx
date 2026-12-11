@@ -6,7 +6,9 @@ import { QuoteCard } from '@/components/dashboard/quote-card';
 import { ReadingGoal } from '@/components/dashboard/reading-goal';
 import { ReadingSection } from '@/components/dashboard/reading-section';
 import { ReadingStats } from '@/components/dashboard/reading-stats';
-import { PageHeader } from '@/components/page-header';
+import { ActivityFeedSkeleton } from '@/components/dashboard/skeleton/activity-feed-skeleton';
+import { ReadingSectionSkeleton } from '@/components/dashboard/skeleton/reading-section-skeleton';
+import { PageHeader } from '@/components/shared/page-header';
 
 export const metadata: Metadata = { title: 'ReadQuest · Dashboard' };
 
@@ -22,7 +24,7 @@ export default function DashboardPage() {
       </div>
 
       <section className="w-full max-w-full min-w-0">
-        <Suspense fallback={<p>Loading reading section...</p>}>
+        <Suspense fallback={<ReadingSectionSkeleton />}>
           <ReadingSection />
         </Suspense>
       </section>
@@ -35,7 +37,7 @@ export default function DashboardPage() {
           </Suspense>
         </section>
         <section className="lg:order-1">
-          <Suspense fallback={<p>Loading activity feed...</p>}>
+          <Suspense fallback={<ActivityFeedSkeleton />}>
             <ActivityFeed />
           </Suspense>
         </section>

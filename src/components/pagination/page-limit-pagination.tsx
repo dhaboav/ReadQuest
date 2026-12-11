@@ -14,11 +14,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 
-interface PageLimitPaginationProps {
-  className?: string;
-}
-
-function PageLimitPagination({ className }: PageLimitPaginationProps) {
+export function PageLimitPagination({ className }: { className?: string }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
@@ -58,5 +54,3 @@ function PageLimitPagination({ className }: PageLimitPaginationProps) {
     </div>
   );
 }
-
-export { PageLimitPagination };

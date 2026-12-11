@@ -1,9 +1,9 @@
 import { createColumnHelper } from '@tanstack/react-table';
 
-import { DeleteDialog } from '@/components/delete-dialog';
 import { MetadataFormDialog } from '@/components/library/metadata/metadata-form-dialog';
 import type { EntityType, MetadataItemTotalBook } from '@/components/library/metadata/types';
 import { DataTableFeatures } from '@/components/library/table-features';
+import { DeleteDialog } from '@/components/shared/delete-dialog';
 import { deleteAuthor, updateAuthor } from '@/db/crud/author';
 import { deleteGenre, updateGenre } from '@/db/crud/genre';
 

@@ -7,7 +7,7 @@ import { useState } from 'react';
 import * as v from 'valibot';
 
 import { EntityType } from '@/components/library/metadata/types';
-import { InputField } from '@/components/shared-form-fields';
+import { InputField } from '@/components/shared/shared-form-fields';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -21,10 +21,6 @@ import {
 } from '@/components/ui/dialog';
 import { Spinner } from '@/components/ui/spinner';
 import { toast } from '@/components/ui/toast';
-
-// ==========================================
-// SCHEMAS & TYPES
-// ==========================================
 
 const MetadataFormSchema = v.object({
   name: v.pipe(
@@ -42,10 +38,6 @@ interface MetadataFormDialogProps {
   initialData?: MetadataFormInput;
   onSubmitAction: (values: MetadataFormOutput) => Promise<{ success?: boolean; message?: string }>;
 }
-
-// ==========================================
-// COMPONENT
-// ==========================================
 
 export function MetadataFormDialog({
   entityType,

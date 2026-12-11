@@ -5,6 +5,28 @@ import { getBooks } from '@/db/crud/book';
 import { book } from '@/db/schema';
 import { Book } from '@/db/validators/book';
 
+export async function ActivityFeed() {
+  const books = await getBooks({
+    limit: 5,
+    order: desc(book.updatedAt),
+  });
+
+  return (
+    <>
+      <div className="flex flex-row items-center justify-between">
+        <span className="font-bold">Recent Activity Log</span>
+        <span>latest log</span>
+      </div>
+      <div className="pt-2">
+        {books.map((book) => (
+          <ActivityItem key={book.id} book={book} />
+        ))}
+      </div>
+    </>
+  );
+}
+
+// Helper Function
 function ActivityItem({ book }: { book: Book }) {
   const formattedDate = book.updatedAt.toLocaleDateString('en-US', {
     month: 'short',
@@ -32,26 +54,5 @@ function ActivityItem({ book }: { book: Book }) {
         {book.bookStatus ?? 'no status'}
       </Badge>
     </div>
-  );
-}
-
-export async function ActivityFeed() {
-  const books = await getBooks({
-    limit: 5,
-    order: desc(book.updatedAt),
-  });
-
-  return (
-    <>
-      <div className="flex flex-row items-center justify-between">
-        <span className="font-bold">Recent Activity Log</span>
-        <span>latest log</span>
-      </div>
-      <div className="pt-2">
-        {books.map((book) => (
-          <ActivityItem key={book.id} book={book} />
-        ))}
-      </div>
-    </>
   );
 }

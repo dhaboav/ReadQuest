@@ -2,7 +2,7 @@ import { useSearchParams } from 'next/navigation';
 
 import { PaginationProps } from './types';
 
-function usePagination({ currentPage, pageCount }: PaginationProps) {
+export function usePagination({ currentPage, pageCount }: PaginationProps) {
   const searchParams = useSearchParams();
 
   const buildPageUrl = (targetPage: number) => {
@@ -38,5 +38,3 @@ function usePagination({ currentPage, pageCount }: PaginationProps) {
     },
   };
 }
-
-export { usePagination };

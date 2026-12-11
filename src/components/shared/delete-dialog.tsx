@@ -18,7 +18,7 @@ import {
 import { Spinner } from '@/components/ui/spinner';
 import { toast } from '@/components/ui/toast';
 
-import { Button } from './ui/button';
+import { Button } from '../ui/button';
 
 interface DeleteDialogProps {
   entityType: string;

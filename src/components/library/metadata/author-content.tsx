@@ -1,6 +1,6 @@
 import { MetadataFormDialog } from '@/components/library/metadata/metadata-form-dialog';
 import { MetadataTable } from '@/components/library/metadata/table/metadata-table';
-import { PageHeader } from '@/components/page-header';
+import { PageHeader } from '@/components/shared/page-header';
 import { addAuthor, getAuthors } from '@/db/crud/author';
 
 export async function AuthorContent() {

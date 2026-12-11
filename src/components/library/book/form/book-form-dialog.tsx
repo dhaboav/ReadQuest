@@ -10,7 +10,7 @@ import {
   InputField,
   SelectField,
   TextareaField,
-} from '@/components/shared-form-fields';
+} from '@/components/shared/shared-form-fields';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,

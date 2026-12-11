@@ -2,11 +2,11 @@ import { cn } from 'cn';
 import { EllipsisVerticalIcon, EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
 import { useRef, useState } from 'react';
 
-import { DeleteDialog } from '@/components/delete-dialog';
 import { BookCover } from '@/components/library/book/book-cover';
 import { BookDetail, BookDetailRef } from '@/components/library/book/book-detail';
 import { BookFormDialog } from '@/components/library/book/form/book-form-dialog';
 import { BookFormDialogRef } from '@/components/library/book/form/types';
+import { DeleteDialog } from '@/components/shared/delete-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {

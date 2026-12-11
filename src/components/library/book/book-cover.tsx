@@ -12,8 +12,42 @@ interface BookCoverProps {
   className?: string;
 }
 
-// ============================================
-// Hooks: Image validation and preview hook
+export function BookCover({ title = 'preview', image, className }: BookCoverProps) {
+  const previewSrc = useBookCoverPreview(image);
+
+  return (
+    <div
+      className={cn(
+        'ring-foreground/10 relative aspect-2/3 h-full w-full overflow-hidden rounded-lg shadow-sm ring-1',
+        !previewSrc && 'bg-primary',
+        className,
+      )}
+    >
+      {previewSrc ? (
+        <Image
+          src={previewSrc}
+          alt={`Cover of ${title}`}
+          fill
+          sizes="160px"
+          unoptimized
+          loading="eager"
+          className="object-cover"
+        />
+      ) : (
+        <div className="flex size-full items-end p-1">
+          <span
+            className="text-background line-clamp-3 text-xs leading-tight font-semibold"
+            aria-label={`${title} cover placeholder`}
+          >
+            {title}
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Hooks
 function canDecodeImage(imageSource: string): Promise<boolean> {
   return new Promise((resolve) => {
     const img = new window.Image();
@@ -64,40 +98,4 @@ function useBookCoverPreview(image?: string | File | null) {
   }, [image]);
 
   return previewSrc;
-}
-// ============================================
-
-export function BookCover({ title = 'preview', image, className }: BookCoverProps) {
-  const previewSrc = useBookCoverPreview(image);
-
-  return (
-    <div
-      className={cn(
-        'ring-foreground/10 relative aspect-2/3 h-full w-full overflow-hidden rounded-lg shadow-sm ring-1',
-        !previewSrc && 'bg-primary',
-        className,
-      )}
-    >
-      {previewSrc ? (
-        <Image
-          src={previewSrc}
-          alt={`Cover of ${title}`}
-          fill
-          sizes="160px"
-          unoptimized
-          loading="eager"
-          className="object-cover"
-        />
-      ) : (
-        <div className="flex size-full items-end p-1">
-          <span
-            className="text-background line-clamp-3 text-xs leading-tight font-semibold"
-            aria-label={`${title} cover placeholder`}
-          >
-            {title}
-          </span>
-        </div>
-      )}
-    </div>
-  );
 }

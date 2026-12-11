@@ -19,7 +19,12 @@ interface DataPaginationProps extends PaginationProps {
   className?: string;
 }
 
-function DataPagination({ currentPage, pageCount, isText = true, className }: DataPaginationProps) {
+export function DataPagination({
+  currentPage,
+  pageCount,
+  isText = true,
+  className,
+}: DataPaginationProps) {
   const { visiblePages, buildUrl, previousPage, nextPage } = usePagination({
     currentPage,
     pageCount,
@@ -61,5 +66,3 @@ function DataPagination({ currentPage, pageCount, isText = true, className }: Da
     </Pagination>
   );
 }
-
-export { DataPagination };

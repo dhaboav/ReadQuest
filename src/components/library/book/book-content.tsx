@@ -1,6 +1,6 @@
 import { BookFormDialog } from '@/components/library/book/form/book-form-dialog';
 import { BookTable } from '@/components/library/book/table/book-table';
-import { PageHeader } from '@/components/page-header';
+import { PageHeader } from '@/components/shared/page-header';
 import { addBook, getBooks } from '@/db/crud/book';
 
 export async function BookContent() {

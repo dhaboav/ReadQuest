@@ -18,16 +18,6 @@ import { Book } from '@/db/validators/book';
 
 import { BookCover } from './book-cover';
 
-export interface BookDetailRef {
-  openDialog: () => void;
-}
-
-interface BookDetailProps {
-  ref?: Ref<BookDetailRef>;
-  book: Book;
-  showIcon?: boolean;
-}
-
 const statusConfig = {
   completed: {
     label: 'Completed',
@@ -42,6 +32,16 @@ const statusConfig = {
     icon: BookmarkIcon,
   },
 };
+
+export interface BookDetailRef {
+  openDialog: () => void;
+}
+
+interface BookDetailProps {
+  ref?: Ref<BookDetailRef>;
+  book: Book;
+  showIcon?: boolean;
+}
 
 export function BookDetail({ ref, book, showIcon = false }: BookDetailProps) {
   const [open, setOpen] = useState(false);
@@ -141,6 +141,7 @@ export function BookDetail({ ref, book, showIcon = false }: BookDetailProps) {
   );
 }
 
+// Helper Function
 function BookMetadata({
   label,
   value,

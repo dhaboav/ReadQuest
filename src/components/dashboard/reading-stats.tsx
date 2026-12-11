@@ -12,30 +12,6 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { getBookStats } from '@/db/crud/book';
 
-interface ReadingStatCardProps {
-  label: string;
-  icon: LucideIcon;
-  data: number;
-  description: string;
-}
-
-function ReadingStatCard({ icon: Icon, ...props }: ReadingStatCardProps) {
-  return (
-    <Card className="flex w-full p-2">
-      <CardHeader>
-        <CardTitle className="flex items-center justify-between gap-2">
-          {props.label}
-          <Icon />
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="flex items-baseline gap-1.5">
-        <span className="text-primary text-3xl font-bold">{props.data}</span>
-        <span className="text-muted-foreground text-sm">{props.description}</span>
-      </CardContent>
-    </Card>
-  );
-}
-
 export function ReadingStats() {
   const { data: bookStats, isLoading } = useQuery({
     queryKey: ['book-stats'],
@@ -81,5 +57,30 @@ export function ReadingStats() {
         />
       ))}
     </>
+  );
+}
+
+// Helper Function
+interface ReadingStatCardProps {
+  label: string;
+  icon: LucideIcon;
+  data: number;
+  description: string;
+}
+
+function ReadingStatCard({ icon: Icon, ...props }: ReadingStatCardProps) {
+  return (
+    <Card className="flex w-full p-2">
+      <CardHeader>
+        <CardTitle className="flex items-center justify-between gap-2">
+          {props.label}
+          <Icon />
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="flex items-baseline gap-1.5">
+        <span className="text-primary text-3xl font-bold">{props.data}</span>
+        <span className="text-muted-foreground text-sm">{props.description}</span>
+      </CardContent>
+    </Card>
   );
 }

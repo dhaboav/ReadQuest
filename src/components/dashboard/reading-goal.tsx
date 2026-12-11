@@ -22,11 +22,8 @@ export function ReadingGoal() {
 
   const currentBooks = data?.currentBooks ?? 0;
   const targetBooks = data?.targetBooks ?? 0;
-
   const percentage = Math.min(Math.round((currentBooks / targetBooks) * 100), 100);
-
   const remainingBooks = Math.max(targetBooks - currentBooks, 0);
-
   const chartData = [
     {
       books: Math.min(currentBooks, targetBooks),

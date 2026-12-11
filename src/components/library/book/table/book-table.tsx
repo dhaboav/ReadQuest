@@ -13,13 +13,13 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 
-import { DeleteDialog } from '@/components/delete-dialog';
 import { BookCover } from '@/components/library/book/book-cover';
 import { BookDetail } from '@/components/library/book/book-detail';
 import { BookFormDialog } from '@/components/library/book/form/book-form-dialog';
 import { BookCard } from '@/components/library/book/table/book-card';
 import { columns } from '@/components/library/book/table/book-columns';
 import { features } from '@/components/library/table-features';
+import { DeleteDialog } from '@/components/shared/delete-dialog';
 import { Badge } from '@/components/ui/badge';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
 import {
@@ -63,148 +63,12 @@ const statusStyles = {
 
 type BookStatus = keyof typeof statusStyles;
 
-interface DataTableProps {
+interface BookTableProps {
   initialData: Book[];
   className?: string;
 }
 
-// Empty State
-function BookEmptyState() {
-  return (
-    <div className="p-12 text-center">
-      <BookOpenIcon className="text-muted-foreground mx-auto mb-3" />
-      <h3 className="font-semibold">No books found</h3>
-      <p className="text-muted-foreground mt-1 text-sm">Try searching for another book.</p>
-    </div>
-  );
-}
-
-function BookGrid({ books }: { books: Book[] }) {
-  return (
-    <div className="mx-auto grid w-full grid-cols-2 gap-5 md:grid-cols-4 lg:grid-cols-5">
-      {books.map((book) => (
-        <BookCard key={book.id} book={book} />
-      ))}
-    </div>
-  );
-}
-
-function BookList({ books }: { books: Book[] }) {
-  return (
-    <div className="border-border-strong rounded-sm border-2 p-2">
-      <div className="custom-scrollbar overflow-auto">
-        <Table className="w-full table-auto">
-          <TableHeader className="bg-card text-xs">
-            <TableRow className="hover:bg-transparent">
-              <TableHead>BOOK</TableHead>
-              <TableHead>GENRE</TableHead>
-              <TableHead>STATUS</TableHead>
-              <TableHead>READING PROGRESS</TableHead>
-              <TableHead className="text-center">ACTIONS</TableHead>
-            </TableRow>
-          </TableHeader>
-
-          <TableBody>
-            {books.map((book) => {
-              const progress =
-                book.totalPages > 0
-                  ? Math.min(100, Math.round(((book.currentPage ?? 0) / book.totalPages) * 100))
-                  : 0;
-
-              return (
-                <TableRow key={book.id}>
-                  {/* Cover */}
-                  <TableCell>
-                    <div className="flex items-center gap-3">
-                      {/* Cover */}
-                      <div className="h-16 w-11 shrink-0 overflow-hidden rounded-md">
-                        <BookCover image={book.coverImg} />
-                      </div>
-
-                      <div className="flex flex-col gap-1">
-                        <span className="line-clamp-2 font-semibold">{book.title}</span>
-
-                        <span className="text-muted-foreground truncate text-sm">
-                          {book.author?.name ?? '-'}
-                        </span>
-                      </div>
-                    </div>
-                  </TableCell>
-
-                  {/* Genre */}
-                  <TableCell>{book.genre?.name ?? '-'}</TableCell>
-
-                  {/* Status */}
-                  <TableCell>
-                    {book.bookStatus && (
-                      <Badge
-                        variant="outline"
-                        className={cn(
-                          'rounded-full px-2 py-0.5 text-xs font-medium',
-                          statusStyles[book.bookStatus as BookStatus],
-                        )}
-                      >
-                        {book.bookStatus}
-                      </Badge>
-                    )}
-                  </TableCell>
-
-                  {/* Reading Progress */}
-                  <TableCell>
-                    <div className="flex flex-col gap-1.5">
-                      <div className="flex justify-between text-xs">
-                        <span className="text-muted-foreground">
-                          {book.currentPage ?? 0}/{book.totalPages} pages
-                        </span>
-                        <span className="text-primary font-semibold">{progress}%</span>
-                      </div>
-
-                      <div className="bg-muted h-1.5 overflow-hidden rounded-full">
-                        <div
-                          className="bg-primary h-full rounded-full transition-all"
-                          style={{ width: `${progress}%` }}
-                        />
-                      </div>
-                    </div>
-                  </TableCell>
-
-                  {/* Actions */}
-                  <TableCell className="text-center">
-                    <BookDetail showIcon={true} book={book} />
-                    <BookFormDialog
-                      showIcon={true}
-                      initialData={{
-                        isbn: book.isbn,
-                        title: book.title,
-                        coverImg: book.coverImg,
-                        authorId: book.author.id,
-                        genreId: book.genre.id,
-                        publishedYear: book.publishedYear,
-                        totalPages: book.totalPages,
-                        bookStatus: book.bookStatus,
-                        currentPage: book.currentPage,
-                        description: book.description,
-                      }}
-                      onSubmitAction={(values) => updateBook(book.id, values)}
-                    />
-                    <DeleteDialog
-                      showIcon={true}
-                      entityType="Book"
-                      onDeleteAction={() => deleteBook(book.id)}
-                      queryKey={['books']}
-                    />
-                  </TableCell>
-                </TableRow>
-              );
-            })}
-          </TableBody>
-        </Table>
-      </div>
-    </div>
-  );
-}
-
-export function BookTable({ initialData, className }: DataTableProps) {
+export function BookTable({ initialData, className }: BookTableProps) {
   const [sorting, setSorting] = useState<SortingState>([{ id: 'createdAt', desc: true }]);
 
   const { data } = useQuery({
@@ -234,9 +98,7 @@ export function BookTable({ initialData, className }: DataTableProps) {
       defaultValue="grid"
       className={cn('flex h-full min-h-0 flex-col gap-4 overflow-hidden rounded-lg', className)}
     >
-      {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        {/* Search */}
         <div className="w-full md:w-sm">
           <InputGroup>
             <InputGroupInput
@@ -300,7 +162,6 @@ export function BookTable({ initialData, className }: DataTableProps) {
             </Select>
           </div>
 
-          {/* View Toggle */}
           <TabsList className="w-full border bg-transparent p-0 md:w-fit">
             <TabsTrigger value="grid" className="p-2">
               <LayoutGridIcon />
@@ -313,15 +174,141 @@ export function BookTable({ initialData, className }: DataTableProps) {
         </div>
       </div>
 
-      {/* Grid View */}
       <TabsContent value="grid" className="mt-0">
         {isEmpty ? <BookEmptyState /> : <BookGrid books={rows.map((row) => row.original)} />}
       </TabsContent>
 
-      {/* List View */}
       <TabsContent value="list" className="mt-0">
         {isEmpty ? <BookEmptyState /> : <BookList books={rows.map((row) => row.original)} />}
       </TabsContent>
     </Tabs>
+  );
+}
+
+// Helper Functions
+function BookEmptyState() {
+  return (
+    <div className="p-12 text-center">
+      <BookOpenIcon className="text-muted-foreground mx-auto mb-3" />
+      <h3 className="font-semibold">No books found</h3>
+      <p className="text-muted-foreground mt-1 text-sm">Try searching for another book.</p>
+    </div>
+  );
+}
+
+function BookGrid({ books }: { books: Book[] }) {
+  return (
+    <div className="mx-auto grid w-full grid-cols-2 gap-5 md:grid-cols-4 lg:grid-cols-5">
+      {books.map((book) => (
+        <BookCard key={book.id} book={book} />
+      ))}
+    </div>
+  );
+}
+
+function BookList({ books }: { books: Book[] }) {
+  return (
+    <div className="border-border-strong rounded-sm border-2 p-2">
+      <div className="custom-scrollbar overflow-auto">
+        <Table className="w-full table-auto">
+          <TableHeader className="bg-card text-xs">
+            <TableRow className="hover:bg-transparent">
+              <TableHead>BOOK</TableHead>
+              <TableHead>GENRE</TableHead>
+              <TableHead>STATUS</TableHead>
+              <TableHead>READING PROGRESS</TableHead>
+              <TableHead className="text-center">ACTIONS</TableHead>
+            </TableRow>
+          </TableHeader>
+
+          <TableBody>
+            {books.map((book) => {
+              const progress =
+                book.totalPages > 0
+                  ? Math.min(100, Math.round(((book.currentPage ?? 0) / book.totalPages) * 100))
+                  : 0;
+
+              return (
+                <TableRow key={book.id}>
+                  <TableCell>
+                    <div className="flex items-center gap-3">
+                      <div className="h-16 w-11 shrink-0 overflow-hidden rounded-md">
+                        <BookCover image={book.coverImg} />
+                      </div>
+
+                      <div className="flex flex-col gap-1">
+                        <span className="line-clamp-2 font-semibold">{book.title}</span>
+                        <span className="text-muted-foreground truncate text-sm">
+                          {book.author.name ?? '-'}
+                        </span>
+                      </div>
+                    </div>
+                  </TableCell>
+
+                  <TableCell>{book.genre.name ?? '-'}</TableCell>
+                  <TableCell>
+                    {book.bookStatus && (
+                      <Badge
+                        variant="outline"
+                        className={cn(
+                          'rounded-full px-2 py-0.5 text-xs font-medium',
+                          statusStyles[book.bookStatus as BookStatus],
+                        )}
+                      >
+                        {book.bookStatus}
+                      </Badge>
+                    )}
+                  </TableCell>
+
+                  <TableCell>
+                    <div className="flex flex-col gap-1.5">
+                      <div className="flex justify-between text-xs">
+                        <span className="text-muted-foreground">
+                          {book.currentPage ?? 0}/{book.totalPages} pages
+                        </span>
+                        <span className="text-primary font-semibold">{progress}%</span>
+                      </div>
+
+                      <div className="bg-muted h-1.5 overflow-hidden rounded-full">
+                        <div
+                          className="bg-primary h-full rounded-full transition-all"
+                          style={{ width: `${progress}%` }}
+                        />
+                      </div>
+                    </div>
+                  </TableCell>
+
+                  <TableCell className="text-center">
+                    <BookDetail showIcon={true} book={book} />
+                    <BookFormDialog
+                      showIcon={true}
+                      initialData={{
+                        isbn: book.isbn,
+                        title: book.title,
+                        coverImg: book.coverImg,
+                        authorId: book.author.id,
+                        genreId: book.genre.id,
+                        publishedYear: book.publishedYear,
+                        totalPages: book.totalPages,
+                        bookStatus: book.bookStatus,
+                        currentPage: book.currentPage,
+                        description: book.description,
+                      }}
+                      onSubmitAction={(values) => updateBook(book.id, values)}
+                    />
+                    <DeleteDialog
+                      showIcon={true}
+                      entityType="Book"
+                      onDeleteAction={() => deleteBook(book.id)}
+                      queryKey={['books']}
+                    />
+                  </TableCell>
+                </TableRow>
+              );
+            })}
+          </TableBody>
+        </Table>
+      </div>
+    </div>
   );
 }

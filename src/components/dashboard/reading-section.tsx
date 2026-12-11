@@ -16,6 +16,47 @@ import { getBooks } from '@/db/crud/book';
 import { book } from '@/db/schema';
 import { Book } from '@/db/validators/book';
 
+export async function ReadingSection() {
+  const books = await getBooks({
+    limit: 10,
+    where: eq(book.bookStatus, 'reading'),
+    order: desc(book.createdAt),
+  });
+
+  if (!books || books.length === 0) {
+    return null;
+  }
+
+  return (
+    <>
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-bold">Currently Reading</span>
+
+        <Link href="/library" className={buttonVariants({ variant: 'ghost', size: 'lg' })}>
+          Library
+          <ArrowRightIcon />
+        </Link>
+      </div>
+
+      <Carousel className="w-full max-w-full min-w-0 pt-2">
+        <CarouselContent>
+          {books.map((book) => (
+            <CarouselItem key={book.id} className="min-w-0 basis-full md:basis-1/3 lg:basis-1/4">
+              <div className="h-full min-w-0 p-1">
+                <ReadingCard book={book} />
+              </div>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+
+        <CarouselPrevious className="left-2" />
+        <CarouselNext className="right-2" />
+      </Carousel>
+    </>
+  );
+}
+
+// Helper Function
 function ReadingCard({ book }: { book: Book }) {
   const pagesPercentage =
     book.totalPages > 0 ? Math.round(((book.currentPage ?? 0) / book.totalPages) * 100) : 0;
@@ -56,41 +97,5 @@ function ReadingCard({ book }: { book: Book }) {
         </div>
       </div>
     </Card>
-  );
-}
-
-export async function ReadingSection() {
-  const books = await getBooks({
-    limit: 10,
-    where: eq(book.bookStatus, 'reading'),
-    order: desc(book.createdAt),
-  });
-
-  return (
-    <>
-      <div className="flex items-center justify-between gap-2">
-        <span className="font-bold">Currently Reading</span>
-
-        <Link href="/library" className={buttonVariants({ variant: 'ghost', size: 'lg' })}>
-          Library
-          <ArrowRightIcon />
-        </Link>
-      </div>
-
-      <Carousel className="w-full max-w-full min-w-0 pt-2">
-        <CarouselContent>
-          {books.map((book) => (
-            <CarouselItem key={book.id} className="min-w-0 basis-full md:basis-1/3 lg:basis-1/4">
-              <div className="h-full min-w-0 p-1">
-                <ReadingCard book={book} />
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-
-        <CarouselPrevious className="left-2" />
-        <CarouselNext className="right-2" />
-      </Carousel>
-    </>
   );
 }
