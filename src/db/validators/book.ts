@@ -19,22 +19,22 @@ export const bookSchema = v.pipe(
     coverImg: (schema) => v.nullable(v.optional(v.union([schema, ImageSchema]))),
     authorId: (schema) => v.pipe(schema, v.toNumber()),
     genreId: (schema) => v.pipe(schema, v.toNumber()),
-    totalPages: (schema) =>
+    totalPages: () =>
       v.pipe(
-        schema,
+        v.unknown(),
         v.toNumber(),
         v.minValue(1, 'Must have at least 1 page.'),
         v.maxValue(10000, 'Page count cannot exceed 10,000.'),
       ),
-    publishedYear: (schema) =>
+    publishedYear: () =>
       v.pipe(
-        schema,
+        v.unknown(),
         v.toNumber(),
         v.minValue(2000, 'Year must be 2000 or later.'),
         v.maxValue(CURRENT_YEAR, "Year can't be more than present year."),
       ),
-    currentPage: (schema) =>
-      v.pipe(schema, v.toNumber(), v.minValue(1, 'Must have at least 1 page.')),
+    currentPage: () =>
+      v.pipe(v.unknown(), v.toNumber(), v.minValue(1, 'Must have at least 1 page.')),
     description: (schema) =>
       v.nullable(
         v.optional(

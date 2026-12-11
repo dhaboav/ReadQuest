@@ -38,25 +38,10 @@ export function BookCard({ book }: { book: Book }) {
     <>
       <BookFormDialog
         ref={editDialogRef}
-        initialData={{
-          isbn: book.isbn,
-          title: book.title,
-          coverImg: book.coverImg,
-          authorId: book.author.id,
-          genreId: book.genre.id,
-          publisher: book.publisher,
-          publishedYear: book.publishedYear,
-          language: book.language,
-          totalPages: book.totalPages,
-          bookStatus: book.bookStatus,
-          currentPage: book.currentPage,
-          description: book.description,
-        }}
+        initialData={{ ...book }}
         onSubmitAction={(values) => updateBook(book.id, values)}
       />
-
       <BookDetail ref={detailDialogRef} book={book} />
-
       <DeleteDialog
         open={deleteOpen}
         onOpenChange={setDeleteOpen}
@@ -102,7 +87,6 @@ export function BookCard({ book }: { book: Book }) {
                   <PencilIcon />
                   Update
                 </DropdownMenuItem>
-
                 <DropdownMenuItem variant="destructive" onClick={() => setDeleteOpen(true)}>
                   <TrashIcon />
                   Delete
