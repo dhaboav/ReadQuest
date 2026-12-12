@@ -65,7 +65,7 @@ function ReadingCard({ book }: { book: Book }) {
     <Card className="flex w-full min-w-0 p-4">
       <div className="flex flex-row items-center gap-3">
         <div className="h-24 w-16 shrink-0 overflow-hidden rounded-md">
-          <BookCover image={book.coverImg} />
+          <BookCover image={`/img-data/${book.coverImg}`} />
         </div>
 
         <div className="flex min-w-0 flex-1 flex-col gap-2">

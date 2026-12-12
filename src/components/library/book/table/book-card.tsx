@@ -57,7 +57,7 @@ export function BookCard({ book }: { book: Book }) {
 
       <article className="border-ring hover:border-primary flex flex-col justify-between rounded-lg border p-3">
         <div className="bg-surface relative aspect-2/3 w-full overflow-hidden rounded-lg">
-          <BookCover image={book.coverImg} />
+          <BookCover image={`/img-data/${book.coverImg}`} />
           {book.bookStatus && (
             <Badge
               className={cn(

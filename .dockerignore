@@ -1,0 +1,31 @@
+# Workspace
+.devcontainer
+.env
+.env.*
+!.env.example
+data/img-data/
+public/ui-showcase.avif
+
+# Project (Node)
+node_modules
+.next
+npm-debug.log
+yarn-error.log
+
+# Docker Related
+Dockerfile
+compose.yml
+
+# Git Related
+.git
+.github
+.gitignore
+
+# Formatting
+.prettierrc
+eslint.config.js
+
+# Others
+LICENSE
+README.md
+components.json

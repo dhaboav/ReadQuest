@@ -78,7 +78,7 @@ export function BookDetail({ ref, book, showIcon = false }: BookDetailProps) {
         <div className="flex flex-col gap-4">
           <section className="grid gap-4 md:grid-cols-4 lg:grid-cols-6">
             <div className="shrink-0">
-              <BookCover image={book.coverImg} />
+              <BookCover image={`/img-data/${book.coverImg}`} />
             </div>
 
             <div className="space-y-4 md:col-span-3 lg:col-span-5">

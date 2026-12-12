@@ -1,0 +1,45 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: bookshelf-app
+    container_name: bookshelf-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - app-network
+    volumes:
+      - ./data/img-data:/app/data/img-data
+    env_file:
+      - .env.local
+    ports:
+      - "3000:3000"
+
+  db:
+    image: postgres:18
+    container_name: bookshelf-db
+    restart: unless-stopped
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    volumes:
+      - bookshelf:/var/lib/postgresql
+    env_file:
+      - .env.local
+
+volumes:
+  bookshelf:
+    external: true
+    name: bookshelf
+
+networks:
+  app-network:
+    driver: bridge

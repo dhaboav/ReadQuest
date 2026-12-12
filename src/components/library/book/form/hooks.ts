@@ -38,7 +38,7 @@ export function useBookForm({ initialData, onSubmitAction, onSuccess }: UseBookF
     initialInput: {
       title: initialData?.title ?? '',
       isbn: initialData?.isbn ?? '',
-      coverImg: initialData?.coverImg ?? '',
+      coverImg: initialData?.coverImg ? `/img-data/${initialData.coverImg}` : '',
       authorId: initialData?.authorId,
       genreId: initialData?.genreId,
       totalPages: initialData?.totalPages ?? 1,
@@ -100,7 +100,7 @@ export function useBookForm({ initialData, onSubmitAction, onSuccess }: UseBookF
           currentPage: values.totalPages,
         }),
       };
-      
+
       const response = await mutation.mutateAsync(payload);
       toast.add({
         type: response.success ? 'success' : 'error',

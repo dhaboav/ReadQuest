@@ -43,4 +43,4 @@ yarn-error.log*
 next-env.d.ts
 
 # local
-/public/img-data/
+# data/img-data/

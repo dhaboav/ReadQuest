@@ -233,7 +233,7 @@ function BookList({ books }: { books: Book[] }) {
                   <TableCell>
                     <div className="flex items-center gap-3">
                       <div className="h-16 w-11 shrink-0 overflow-hidden rounded-md">
-                        <BookCover image={book.coverImg} />
+                        <BookCover image={`/img-data/${book.coverImg}`} />
                       </div>
 
                       <div className="flex flex-col gap-1">
