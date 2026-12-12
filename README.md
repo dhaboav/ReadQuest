@@ -1,32 +1,35 @@
 # ReadQuest
 
-A personal reading tracker and book management application designed to help readers track their reading progress, organize their personal reading list, and stay on top of reading goals.
+A personal reading tracker and library manager that helps readers organize their books, monitor reading progress, and stay on track with their reading goals.
 
 ![UI Showcase](public/ui-showcase.avif)
 
-## Features & Overview
+## Features
 
-- **Reading Progress Tracking:** Monitor pages read, completion percentages, and active reads in real time.
-- **Dashboard & Reading Insights:** View key reading metrics (total books, currently reading, completed, unread) and track progress toward your reading target.
-- **Activity Logs & Quotes:** Keep a chronological log of reading updates and save memorable quotes from your books.
-- **Personal Library Organization:** Categorize books by reading status and search through your personal reading list effortlessly.
-- **Responsive Dark/Light Interface:** Designed for a clean, distraction-free experience across desktop, tablet, and mobile devices.
+- **Reading Progress:** Track pages read, completion rates, and ongoing books.
+- **Dashboard & Insights:** View library statistics and monitor reading goals.
+- **Activity & Quotes:** Record reading updates and save favorite book quotes.
+- **Library Management:** Organize books by reading status and quickly find titles.
+- **Responsive Interface:** Enjoy a clean dark and light theme across desktop and mobile devices.
 
 ## Tech Stack
 
-- **Frontend:** React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Next.js
+- **Frontend:** Next.js, React, TypeScript, Tailwind CSS, shadcn/ui
 - **Database:** PostgreSQL
-- **Tooling:** Docker & VS Code Dev Containers
+- **ORM:** Drizzle ORM
+- **Package Manager:** pnpm
+- **Development & Deployment:** Docker, VS Code Dev Containers
 
-## Getting Started (Local Setup)
+## Getting Started
 
 ### Prerequisites
 
-Make sure you have the following installed on your machine:
+Install the following tools:
 
 - [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/) and [pnpm](https://pnpm.io/) (for running outside Dev Containers)
-- [Docker](https://www.docker.com/) (and [VS Code](https://code.visualstudio.com/) with the **Dev Containers** extension if using containerized development)
+- [Node.js](https://nodejs.org/) and [pnpm](https://pnpm.io/) (for local development)
+- [Docker](https://www.docker.com/) (for local production) (optional)
+- [VS Code](https://code.visualstudio.com/) with the Dev Containers extension (optional)
 
 ### 1. Clone the Repository
 
@@ -43,44 +46,61 @@ Copy the example environment file:
 cp .env.example .env.local
 ```
 
-Update the `DB_URL` value in `.env.local` depending on where you run the application:
+Update the database credentials in `.env.local` according to your environment:
 
-- Use `localhost` as the database host when running directly on your local machine.
-- Use `db` as the database host when running inside the Dev Container.
+- **Local development:** Use `localhost` as the database host.
+- **Dev Container:** Use `db` as the database host.
+- **Docker production:** Use `bookshelf-db` as the database host.
 
-### 3. Customize Local Settings (Optional)
+### 3. Customize Settings (Optional)
 
-- **Reading Goal:** Update the `target_goal` variable in `.env.local` to set your target number of books.
-- **Dashboard Quote:** Edit the quote text directly inside the `QuotesCard` component to customize the displayed quote.
+- **Reading Goal:** Set `target_goal` in `.env.local`.
+- **Dashboard Quote:** Edit the quote in the `QuotesCard` component.
 
 ### 4. Run the Application
 
-#### Option A: Using VS Code Dev Containers (Recommended)
+#### Option A: VS Code Dev Containers
 
-1. Open the project folder in VS Code.
-2. Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and select **Dev Containers: Reopen in Container**.
-3. Start the development server:
+1. Open the project in VS Code.
+2. Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`).
+3. Select **Dev Containers: Reopen in Container**.
+4. Start the development server:
 
-   ```bash
-   pnpm dev
-   ```
+    ```bash
+    pnpm dev
+    ```
 
-#### Option B: Running Directly on Your Local Machine
+#### Option B: Local Development
 
 1. Install dependencies:
 
-   ```bash
-   pnpm install
-   ```
+    ```bash
+    pnpm install
+    ```
 
-2. Ensure your local PostgreSQL database is running and matches your `DB_URL` in `.env.local`.
-
+2. Ensure PostgreSQL is running and configured in `.env.local`.
 3. Start the development server:
 
-   ```bash
-   pnpm dev
-   ```
+    ```bash
+    pnpm dev
+    ```
+
+#### Option C: Local Production Deployment
+
+Build and start the production environment:
+
+```bash
+docker compose up --build
+```
+
+For subsequent runs without rebuilding:
+
+```bash
+docker compose up
+```
+
+Ensure `POSTGRES_HOST` matches the database container's service name (`bookshelf-db`).
 
 ## License
 
-This project is open-source and available under the **MIT License**.
+Released under the [MIT License](LICENSE).
