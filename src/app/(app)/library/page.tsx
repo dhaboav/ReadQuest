@@ -1,4 +1,4 @@
-import { BookCopyIcon, TagsIcon, UsersIcon } from 'lucide-react';
+import { BookCopyIcon, RssIcon, TagsIcon, UsersIcon } from 'lucide-react';
 import { Metadata } from 'next';
 import { Suspense } from 'react';
 
@@ -6,6 +6,7 @@ import { BookContent } from '@/components/library/book/book-content';
 import { LibrarySkeleton } from '@/components/library/library-skeleton';
 import { AuthorContent } from '@/components/library/metadata/author-content';
 import { GenreContent } from '@/components/library/metadata/genre-content ';
+import { PublisherContent } from '@/components/library/metadata/publisher-content';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 export const metadata: Metadata = { title: 'ReadQuest · Library' };
@@ -27,6 +28,10 @@ export default function LibraryPage() {
             <TagsIcon />
             Genre
           </TabsTrigger>
+          <TabsTrigger value="publisher">
+            <RssIcon />
+            Publisher
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="book" className="flex flex-col gap-6 pt-5">
@@ -44,6 +49,11 @@ export default function LibraryPage() {
         <TabsContent value="genre" className="flex flex-col gap-6 pt-5">
           <Suspense fallback={<LibrarySkeleton />}>
             <GenreContent />
+          </Suspense>
+        </TabsContent>
+        <TabsContent value="publisher" className="flex flex-col gap-6 pt-5">
+          <Suspense fallback={<LibrarySkeleton />}>
+            <PublisherContent />
           </Suspense>
         </TabsContent>
       </Tabs>

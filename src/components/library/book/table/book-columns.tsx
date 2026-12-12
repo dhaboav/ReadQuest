@@ -14,6 +14,12 @@ export const columns = columnHelper.columns([
   columnHelper.accessor('genre.name', {
     id: 'genre.name',
   }),
+  columnHelper.accessor('isbn', {
+    id: 'isbn',
+  }),
+  columnHelper.accessor('publisher.name', {
+    id: 'publisher.name',
+  }),
   columnHelper.accessor('bookStatus', {
     id: 'bookStatus',
   }),

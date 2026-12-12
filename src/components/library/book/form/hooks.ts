@@ -24,6 +24,7 @@ interface UseBookFormProps {
 export function useBookForm({ initialData, onSubmitAction, onSuccess }: UseBookFormProps) {
   const [authorOptions, setAuthorOptions] = useState<OptionItem[]>([]);
   const [genreOptions, setGenreOptions] = useState<OptionItem[]>([]);
+  const [publisherOptions, setPublisherOptions] = useState<OptionItem[]>([]);
   const [isLoadingOptions, setIsLoadingOptions] = useState(false);
   const [optionsLoaded, setOptionsLoaded] = useState(false);
   const [open, setOpen] = useState(false);
@@ -41,7 +42,7 @@ export function useBookForm({ initialData, onSubmitAction, onSuccess }: UseBookF
       authorId: initialData?.authorId,
       genreId: initialData?.genreId,
       totalPages: initialData?.totalPages ?? 1,
-      publisher: initialData?.publisher ?? '',
+      publisherId: initialData?.publisherId,
       publishedYear: initialData?.publishedYear ?? CURRENT_YEAR,
       language: initialData?.language ?? '',
       bookStatus: initialData?.bookStatus ?? null,
@@ -66,13 +67,14 @@ export function useBookForm({ initialData, onSubmitAction, onSuccess }: UseBookF
 
       setAuthorOptions(options.authorOptions);
       setGenreOptions(options.genreOptions);
+      setPublisherOptions(options.publisherOptions);
       setOptionsLoaded(true);
     } catch (error) {
       console.error(error);
 
       toast.add({
         type: 'error',
-        description: 'Failed to load authors and genres.',
+        description: 'Failed to load authors, genres and publishers.',
       });
     } finally {
       setIsLoadingOptions(false);
@@ -130,6 +132,7 @@ export function useBookForm({ initialData, onSubmitAction, onSuccess }: UseBookF
     bookStatus,
     authorOptions,
     genreOptions,
+    publisherOptions,
     isLoadingOptions,
     handleFormSubmit,
   };

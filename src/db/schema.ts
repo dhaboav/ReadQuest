@@ -23,7 +23,9 @@ export const book = snakeCase.table('book', {
     .references(() => genre.id)
     .notNull(),
   totalPages: integer().notNull(),
-  publisher: text(),
+  publisherId: integer()
+    .references(() => publisher.id)
+    .notNull(),
   publishedYear: integer().notNull(),
   language: text(),
   bookStatus: text(),
@@ -42,8 +44,13 @@ export const genre = pgTable('genre', {
   name: text().notNull().unique(),
 });
 
+export const publisher = pgTable('publisher', {
+  id: integer().primaryKey().generatedAlwaysAsIdentity(),
+  name: text().notNull().unique(),
+});
+
 // Relationship
-export const relations = defineRelations({ book, author, genre }, (r) => ({
+export const relations = defineRelations({ book, author, genre, publisher }, (r) => ({
   book: {
     author: r.one.author({
       from: r.book.authorId,
@@ -53,7 +60,12 @@ export const relations = defineRelations({ book, author, genre }, (r) => ({
       from: r.book.genreId,
       to: r.genre.id,
     }),
+    publisher: r.one.publisher({
+      from: r.book.publisherId,
+      to: r.publisher.id,
+    }),
   },
   authors: { books: r.many.book() },
   genres: { books: r.many.book() },
+  publisher: { books: r.many.book() },
 }));

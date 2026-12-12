@@ -92,8 +92,8 @@ export function BookDetail({ ref, book, showIcon = false }: BookDetailProps) {
                 <h2 className="text-4xl leading-11 font-semibold tracking-[-0.02em]">
                   {book.title}
                 </h2>
-                <p className="text-lg leading-6.5 font-medium">{book.author?.name}</p>
-                <Badge className="mt-4 rounded-sm">{book.genre?.name}</Badge>
+                <p className="text-lg leading-6.5 font-medium">{book.author.name}</p>
+                <Badge className="mt-4 rounded-sm">{book.genre.name}</Badge>
               </header>
 
               <Card className="gap-1.5 p-4">
@@ -118,7 +118,7 @@ export function BookDetail({ ref, book, showIcon = false }: BookDetailProps) {
             <h2 className="text-xl leading-7 font-semibold tracking-[-0.01em]">Book Metadata</h2>
 
             <Card className="bg-input grid grid-cols-2 p-4 md:grid-cols-3 lg:grid-cols-5">
-              <BookMetadata label="Publisher" value={book.publisher} />
+              <BookMetadata label="Publisher" value={book.publisher?.name} />
               <BookMetadata label="Publication Year" value={book.publishedYear} />
               <BookMetadata label="ISBN" value={book.isbn} />
               <BookMetadata label="Page Count" value={book.totalPages} />

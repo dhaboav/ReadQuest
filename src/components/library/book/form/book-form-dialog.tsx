@@ -46,6 +46,7 @@ export function BookFormDialog({
     bookStatus,
     authorOptions,
     genreOptions,
+    publisherOptions,
     isLoadingOptions,
     handleFormSubmit,
   } = useBookForm({
@@ -153,11 +154,12 @@ export function BookFormDialog({
                 <InputField of={form} path="isbn" label="ISBN" placeholder="978..." />
 
                 <div className="grid gap-4 md:grid-cols-3">
-                  <InputField
+                  <ComboboxField
                     of={form}
-                    path="publisher"
+                    path="publisherId"
                     label="Publisher"
-                    placeholder="Publisher"
+                    items={publisherOptions}
+                    placeholder="Select a publisher"
                   />
                   <InputField of={form} path="publishedYear" label="Published" type="number" />
                   <InputField

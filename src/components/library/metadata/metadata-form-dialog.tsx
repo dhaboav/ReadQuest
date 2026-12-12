@@ -2,7 +2,7 @@
 
 import { Form, SubmitHandler, reset, useForm } from '@formisch/react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { PencilIcon, TagPlusIcon, UserPlusIcon } from 'lucide-react';
+import { PencilIcon, RssIcon, TagPlusIcon, UserPlusIcon } from 'lucide-react';
 import { useState } from 'react';
 import * as v from 'valibot';
 
@@ -39,6 +39,12 @@ interface MetadataFormDialogProps {
   onSubmitAction: (values: MetadataFormOutput) => Promise<{ success?: boolean; message?: string }>;
 }
 
+const getFuncMap = {
+  authors: <UserPlusIcon />,
+  genres: <TagPlusIcon />,
+  publishers: <RssIcon />,
+};
+
 export function MetadataFormDialog({
   entityType,
   initialData,
@@ -49,7 +55,8 @@ export function MetadataFormDialog({
   const isEditing = Boolean(initialData);
   const formActionTitle = isEditing ? 'Update' : 'Add';
   const formHtmlId = `${formActionTitle.toLowerCase()}-${entityType}-form`;
-  const createIcon = entityType === 'authors' ? <UserPlusIcon /> : <TagPlusIcon />;
+
+  const createIcon = getFuncMap[entityType];
 
   const form = useForm({
     schema: MetadataFormSchema,

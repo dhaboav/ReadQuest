@@ -4,11 +4,11 @@ import { SQL, count, eq, getTableColumns, sql, sum } from 'drizzle-orm';
 import { InferInput, safeParse } from 'valibot';
 
 import { db } from '@/db/drizzle';
-import { author, book, genre } from '@/db/schema';
+import { author, book, genre, publisher } from '@/db/schema';
 import { Book, bookInsertSchema, bookSchema, bookUpdateSchema } from '@/db/validators/book';
 import { imageDelete, imageRenaming, imageSave } from '@/utils/image-service';
 
-const { authorId, genreId, ...bookColumns } = getTableColumns(book);
+const { authorId, genreId, publisherId, ...bookColumns } = getTableColumns(book);
 
 export async function getBookStats() {
   const [stats] = await db
@@ -53,6 +53,7 @@ export async function getBooks(options?: {
     .from(book)
     .innerJoin(genre, eq(genreId, genre.id))
     .innerJoin(author, eq(authorId, author.id))
+    .innerJoin(publisher, eq(publisherId, publisher.id))
     .$dynamic();
 
   if (where) {
@@ -81,10 +82,12 @@ export async function getBookById(bookId: number) {
       ...bookColumns,
       authorName: author.name,
       genreName: genre.name,
+      publisherName: publisher.name,
     })
     .from(book)
     .innerJoin(author, eq(authorId, author.id))
     .innerJoin(genre, eq(genreId, genre.id))
+    .innerJoin(publisher, eq(publisherId, publisher.id))
     .where(eq(book.id, bookId));
 
   return { data: result ?? null };

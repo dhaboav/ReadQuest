@@ -27,6 +27,7 @@ import {
 } from '@/components/ui/table';
 import { getAuthors } from '@/db/crud/author';
 import { getGenres } from '@/db/crud/genre';
+import { getPublishers } from '@/db/crud/publisher';
 
 const SortOptions = [
   { label: 'Name A-Z', columnId: 'name', isDesc: false },
@@ -40,10 +41,16 @@ interface MetadataTableProps {
   initialData: MetadataItemTotalBook[];
 }
 
+const getFuncMap = {
+  authors: getAuthors,
+  genres: getGenres,
+  publishers: getPublishers,
+};
+
 export function MetadataTable({ entityType, initialData }: MetadataTableProps) {
   const [sorting, setSorting] = useState<SortingState>([{ id: 'name', desc: false }]);
 
-  const getFunc = entityType === 'authors' ? getAuthors : getGenres;
+  const getFunc = getFuncMap[entityType];
 
   const { data } = useQuery({
     queryKey: [entityType],

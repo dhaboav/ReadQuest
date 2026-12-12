@@ -1,7 +1,7 @@
 import { createInsertSchema, createUpdateSchema } from 'drizzle-orm/valibot';
 import * as v from 'valibot';
 
-import { author, book, genre } from '@/db/schema';
+import { author, book, genre, publisher } from '@/db/schema';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -26,6 +26,7 @@ export const bookSchema = v.pipe(
         v.minValue(1, 'Must have at least 1 page.'),
         v.maxValue(10000, 'Page count cannot exceed 10,000.'),
       ),
+    publisherId: (schema) => v.pipe(schema, v.toNumber()),
     publishedYear: () =>
       v.pipe(
         v.unknown(),
@@ -61,7 +62,8 @@ export const bookInsertSchema = createInsertSchema(book);
 export const bookUpdateSchema = createUpdateSchema(book);
 
 // Types
-export type Book = Omit<typeof book.$inferSelect, 'author_id' | 'genre_id'> & {
+export type Book = Omit<typeof book.$inferSelect, 'authorId' | 'genreId' | 'publisherId'> & {
   genre: typeof genre.$inferSelect;
   author: typeof author.$inferSelect;
+  publisher: typeof publisher.$inferSelect;
 };

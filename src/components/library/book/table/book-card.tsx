@@ -38,7 +38,12 @@ export function BookCard({ book }: { book: Book }) {
     <>
       <BookFormDialog
         ref={editDialogRef}
-        initialData={{ ...book }}
+        initialData={{
+          ...book,
+          authorId: book.author.id,
+          genreId: book.genre.id,
+          publisherId: book.publisher.id,
+        }}
         onSubmitAction={(values) => updateBook(book.id, values)}
       />
       <BookDetail ref={detailDialogRef} book={book} />

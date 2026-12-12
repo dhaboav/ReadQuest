@@ -282,7 +282,12 @@ function BookList({ books }: { books: Book[] }) {
                     <BookDetail showIcon={true} book={book} />
                     <BookFormDialog
                       showIcon={true}
-                      initialData={{ ...book }}
+                      initialData={{
+                        ...book,
+                        authorId: book.author.id,
+                        genreId: book.genre.id,
+                        publisherId: book.publisher.id,
+                      }}
                       onSubmitAction={(values) => updateBook(book.id, values)}
                     />
                     <DeleteDialog
