@@ -51,9 +51,7 @@ export function useBookForm({ initialData, onSubmitAction, onSuccess }: UseBookF
     },
   });
 
-  const bookStatus = getInput(form, {
-    path: ['bookStatus'],
-  });
+  const bookStatus = getInput(form, { path: ['bookStatus'] });
 
   async function handleOpenChange(nextOpen: boolean) {
     setOpen(nextOpen);
@@ -94,8 +92,16 @@ export function useBookForm({ initialData, onSubmitAction, onSuccess }: UseBookF
 
   const handleFormSubmit: SubmitHandler<typeof bookSchema> = async (values) => {
     try {
-      const response = await mutation.mutateAsync(values);
-
+      const payload = {
+        ...values,
+        ...((values.bookStatus === 'completed' ||
+          (values.currentPage != null && values.currentPage === values.totalPages)) && {
+          bookStatus: 'completed',
+          currentPage: values.totalPages,
+        }),
+      };
+      
+      const response = await mutation.mutateAsync(payload);
       toast.add({
         type: response.success ? 'success' : 'error',
         description:

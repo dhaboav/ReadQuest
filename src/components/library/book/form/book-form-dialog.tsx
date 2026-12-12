@@ -151,8 +151,8 @@ export function BookFormDialog({
                     placeholder="Select a genre"
                   />
                 </div>
-                <InputField of={form} path="isbn" label="ISBN" placeholder="978..." />
 
+                <InputField of={form} path="isbn" label="ISBN" placeholder="978..." />
                 <div className="grid gap-4 md:grid-cols-3">
                   <ComboboxField
                     of={form}
