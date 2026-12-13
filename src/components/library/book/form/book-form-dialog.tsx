@@ -195,7 +195,7 @@ export function BookFormDialog({
                   path="description"
                   label="Description"
                   placeholder="What's it about?"
-                  className="min-h-30 resize-none"
+                  className="max-h-50 min-h-30 resize-none overflow-y-auto"
                 />
               </div>
             </div>

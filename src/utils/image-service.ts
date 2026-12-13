@@ -6,7 +6,7 @@ import { IMAGE_CONFIG } from './image-config';
 
 type ImageResult = { success: true; filename: string } | { success: false; message: string };
 
-const directory = path.resolve(process.cwd(), IMAGE_CONFIG.UPLOAD_DIR);
+const directory = path.resolve(process.cwd(), 'data', 'img-data');
 
 const extensions: Record<string, string> = {
   'image/jpeg': 'jpg',
@@ -86,7 +86,7 @@ export function imageRenaming(image: File): string | null {
 
   if (!extension) return null;
 
-  return `${randomUUID()}.${extension}`;
+  return `${IMAGE_CONFIG.FORMAT_NAME}${randomUUID()}.${extension}`;
 }
 
 export async function imageDelete(filename: string): Promise<boolean> {

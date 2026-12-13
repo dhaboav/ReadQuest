@@ -3,8 +3,6 @@ import path from 'node:path';
 
 import { NextResponse } from 'next/server';
 
-import { IMAGE_CONFIG } from '@/utils/image-config';
-
 const MIME_TYPES: Record<string, string> = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
@@ -31,7 +29,7 @@ export async function GET(
     return new NextResponse('Unsupported type', { status: 415 });
   }
 
-  const filePath = path.join(IMAGE_CONFIG.UPLOAD_DIR, filename);
+  const filePath = path.join(process.cwd(), 'data', 'img-data', filename);
 
   try {
     const file = await readFile(filePath);

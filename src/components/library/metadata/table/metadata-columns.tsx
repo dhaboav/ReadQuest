@@ -30,11 +30,13 @@ export function createColumns({ entityType }: { entityType: EntityType }) {
   const deleteAction = actionMap[entityType].delete;
   return columnHelper.columns([
     columnHelper.accessor('name', {
-      header: 'NAME',
+      header: () => <div className="px-6">BOOKS</div>,
+      cell: ({ getValue }) => <div className="px-6">{getValue()}</div>,
     }),
     columnHelper.accessor('totalBooks', {
-      header: 'TOTAL BOOKS',
+      header: () => <div className="text-center">BOOKS</div>,
       enableGlobalFilter: false,
+      cell: ({ getValue }) => <div className="text-center">{getValue()}</div>,
     }),
     columnHelper.display({
       id: 'actions',

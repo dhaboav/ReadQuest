@@ -209,14 +209,21 @@ function BookGrid({ books }: { books: Book[] }) {
 function BookList({ books }: { books: Book[] }) {
   return (
     <div className="border-border-strong rounded-sm border-2 p-2">
-      <div className="custom-scrollbar overflow-auto">
-        <Table className="w-full table-auto">
-          <TableHeader className="bg-card text-xs">
+      <div className="custom-scrollbar max-h-[65vh] overflow-auto">
+        <Table className="w-full lg:table-fixed">
+          <colgroup>
+            <col className="w-[35%]" />
+            <col className="w-[20%]" />
+            <col className="w-[10%]" />
+            <col className="w-[20%]" />
+            <col className="w-[15%]" />
+          </colgroup>
+          <TableHeader className="bg-input sticky top-0 z-10 text-xs">
             <TableRow className="hover:bg-transparent">
               <TableHead>BOOK</TableHead>
-              <TableHead>GENRE</TableHead>
-              <TableHead>STATUS</TableHead>
-              <TableHead>READING PROGRESS</TableHead>
+              <TableHead className="text-center">GENRE</TableHead>
+              <TableHead className="text-center">STATUS</TableHead>
+              <TableHead className="text-center">READING PROGRESS</TableHead>
               <TableHead className="text-center">ACTIONS</TableHead>
             </TableRow>
           </TableHeader>
@@ -230,14 +237,14 @@ function BookList({ books }: { books: Book[] }) {
 
               return (
                 <TableRow key={book.id}>
-                  <TableCell>
-                    <div className="flex items-center gap-3">
-                      <div className="h-16 w-11 shrink-0 overflow-hidden rounded-md">
-                        <BookCover image={`/img-data/${book.coverImg}`} />
+                  <TableCell className="min-w-0 overflow-hidden">
+                    <div className="flex max-w-62 min-w-0 items-center gap-3">
+                      <div className="h-16 w-11 shrink-0 rounded-md">
+                        <BookCover image={book.coverImg} />
                       </div>
 
-                      <div className="flex flex-col gap-1">
-                        <span className="line-clamp-2 font-semibold">{book.title}</span>
+                      <div className="flex flex-1 flex-col gap-1">
+                        <span className="font-semibold">{book.title}</span>
                         <span className="text-muted-foreground truncate text-sm">
                           {book.author.name ?? '-'}
                         </span>
@@ -245,7 +252,7 @@ function BookList({ books }: { books: Book[] }) {
                     </div>
                   </TableCell>
 
-                  <TableCell>{book.genre.name ?? '-'}</TableCell>
+                  <TableCell className="text-center">{book.genre.name ?? '-'}</TableCell>
                   <TableCell>
                     {book.bookStatus && (
                       <Badge

@@ -76,12 +76,12 @@ export function BookDetail({ ref, book, showIcon = false }: BookDetailProps) {
         </DialogHeader>
 
         <div className="flex flex-col gap-4">
-          <section className="grid gap-4 md:grid-cols-4 lg:grid-cols-6">
-            <div className="shrink-0">
-              <BookCover image={`/img-data/${book.coverImg}`} />
+          <section className="grid min-w-0 gap-4 md:grid-cols-4 lg:grid-cols-6">
+            <div className="aspect-2/3 max-h-100 shrink-0">
+              <BookCover image={book.coverImg} />
             </div>
 
-            <div className="space-y-4 md:col-span-3 lg:col-span-5">
+            <div className="min-w-0 space-y-4 md:col-span-3 lg:col-span-5">
               <header>
                 {status && (
                   <Badge className="gap-1.5 px-3 py-1">
@@ -89,10 +89,12 @@ export function BookDetail({ ref, book, showIcon = false }: BookDetailProps) {
                     {status.label}
                   </Badge>
                 )}
-                <h2 className="text-4xl leading-11 font-semibold tracking-[-0.02em]">
+                <h2 className="line-clamp-3 min-w-0 text-xl font-semibold tracking-[-0.02em] wrap-break-word md:line-clamp-2 md:text-4xl md:leading-11">
                   {book.title}
                 </h2>
-                <p className="text-lg leading-6.5 font-medium">{book.author.name}</p>
+                <p className="mt-2 text-base font-medium md:mt-0 md:text-lg md:leading-6.5">
+                  {book.author.name}
+                </p>
                 <Badge className="mt-4 rounded-sm">{book.genre.name}</Badge>
               </header>
 
@@ -130,7 +132,7 @@ export function BookDetail({ ref, book, showIcon = false }: BookDetailProps) {
             <section className="space-y-4">
               <h2 className="text-xl leading-7 font-semibold tracking-[-0.01em]">Synopsis</h2>
 
-              <Card className="bg-input p-4 text-justify whitespace-pre-line">
+              <Card className="bg-input max-h-60 overflow-y-auto p-4 text-justify whitespace-pre-line">
                 {book.description}
               </Card>
             </section>
@@ -152,7 +154,7 @@ function BookMetadata({
   return (
     <div>
       <p>{label}</p>
-      <p>{value ?? '-'}</p>
+      <p className="line-clamp-1">{value ?? '-'}</p>
     </div>
   );
 }

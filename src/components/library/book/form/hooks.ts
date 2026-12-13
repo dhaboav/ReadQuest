@@ -38,7 +38,7 @@ export function useBookForm({ initialData, onSubmitAction, onSuccess }: UseBookF
     initialInput: {
       title: initialData?.title ?? '',
       isbn: initialData?.isbn ?? '',
-      coverImg: initialData?.coverImg ? `/img-data/${initialData.coverImg}` : '',
+      coverImg: initialData?.coverImg ?? '',
       authorId: initialData?.authorId,
       genreId: initialData?.genreId,
       totalPages: initialData?.totalPages ?? 1,

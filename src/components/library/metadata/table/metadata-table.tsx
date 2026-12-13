@@ -111,14 +111,19 @@ export function MetadataTable({ entityType, initialData }: MetadataTableProps) {
         </Select>
       </div>
 
-      <div className="flex-1 overflow-auto rounded-sm">
-        <Table className="border-ring border">
-          <TableHeader className="sticky top-0">
+      <div className="max-h-[65vh] flex-1 overflow-auto rounded-sm">
+        <Table className="border-ring border lg:table-fixed">
+          <colgroup>
+            <col className="w-[80%]" />
+            <col className="w-[10%]" />
+            <col className="w-[10%]" />
+          </colgroup>
+          <TableHeader className="bg-input sticky top-0">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id} className="hover:bg-transparent">
                 {headerGroup.headers.map((header) => {
                   return (
-                    <TableHead key={header.id} className="px-6">
+                    <TableHead key={header.id}>
                       {header.isPlaceholder ? null : <table.FlexRender header={header} />}
                     </TableHead>
                   );
@@ -131,7 +136,7 @@ export function MetadataTable({ entityType, initialData }: MetadataTableProps) {
               table.getRowModel().rows.map((row) => (
                 <TableRow key={row.id}>
                   {row.getAllCells().map((cell) => (
-                    <TableCell key={cell.id} className="px-6">
+                    <TableCell key={cell.id}>
                       <table.FlexRender cell={cell} />
                     </TableCell>
                   ))}
