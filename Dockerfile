@@ -8,7 +8,6 @@ RUN pnpm runtime set node 26 -g
 
 WORKDIR /app
 
-
 # ============================================
 # Stage 2: Dependencies
 # ============================================
@@ -21,7 +20,6 @@ RUN --mount=type=cache,id=pnpm,target=/var/cache/pnpm \
     pnpm install \
     --store-dir /var/cache/pnpm \
     --frozen-lockfile
-
 
 # ============================================
 # Stage 3: Build

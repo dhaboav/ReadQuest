@@ -140,7 +140,11 @@ function ComboboxField({ of, path, label, items, placeholder }: ComboboxProps) {
               items={items}
               onValueChange={(item: any) => field.onChange(item ? item.value : '')}
             >
-              <ComboboxInput placeholder={placeholder} aria-invalid={field.errors !== null} />
+              <ComboboxInput
+                placeholder={placeholder}
+                aria-invalid={field.errors !== null}
+                showClear={!!selectedItem}
+              />
               <ComboboxContent>
                 <ComboboxEmpty>No Items found.</ComboboxEmpty>
                 <ComboboxList>
