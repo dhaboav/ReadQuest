@@ -2,6 +2,7 @@ import { cn } from 'cn';
 import { EllipsisVerticalIcon, EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
 import { useRef, useState } from 'react';
 
+import { deleteBookAction, updateBookAction } from '@/actions/book-action';
 import { BookCover } from '@/components/library/book/book-cover';
 import { BookDetail, BookDetailRef } from '@/components/library/book/book-detail';
 import { BookFormDialog } from '@/components/library/book/form/book-form-dialog';
@@ -15,8 +16,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { deleteBook, updateBook } from '@/db/crud/book';
-import { Book } from '@/db/validators/book';
+import { Book } from '@/validations/book-validation';
 
 const statusStyles = {
   reading: 'bg-blue-500/10 text-blue-500',
@@ -44,14 +44,14 @@ export function BookCard({ book }: { book: Book }) {
           genreId: book.genre.id,
           publisherId: book.publisher.id,
         }}
-        onSubmitAction={(values) => updateBook(book.id, values)}
+        onSubmitAction={(values) => updateBookAction(book.id, values)}
       />
       <BookDetail ref={detailDialogRef} book={book} />
       <DeleteDialog
         open={deleteOpen}
         onOpenChange={setDeleteOpen}
         entityType="Book"
-        onDeleteAction={() => deleteBook(book.id)}
+        onDeleteAction={() => deleteBookAction(book.id)}
         queryKey={['books']}
       />
 

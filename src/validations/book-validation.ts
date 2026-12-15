@@ -61,6 +61,9 @@ export const bookSchema = v.pipe(
 export const bookInsertSchema = createInsertSchema(book);
 export const bookUpdateSchema = createUpdateSchema(book);
 
+export type CreateBookDTO = v.InferInput<typeof bookInsertSchema>;
+export type UpdateBookDTO = v.InferInput<typeof bookUpdateSchema>;
+
 // Types
 export type Book = Omit<typeof book.$inferSelect, 'authorId' | 'genreId' | 'publisherId'> & {
   genre: typeof genre.$inferSelect;

@@ -1,12 +1,12 @@
 import { desc } from 'drizzle-orm';
 
+import { getBookAction } from '@/actions/book-action';
 import { Badge } from '@/components/ui/badge';
-import { getBooks } from '@/db/crud/book';
 import { book } from '@/db/schema';
-import { Book } from '@/db/validators/book';
+import { Book } from '@/validations/book-validation';
 
 export async function ActivityFeed() {
-  const books = await getBooks({
+  const books = await getBookAction({
     limit: 5,
     order: desc(book.updatedAt),
   });

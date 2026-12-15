@@ -2,6 +2,7 @@ import { desc, eq } from 'drizzle-orm';
 import { ArrowRightIcon } from 'lucide-react';
 import Link from 'next/link';
 
+import { getBookAction } from '@/actions/book-action';
 import { BookCover } from '@/components/library/book/book-cover';
 import { buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -12,12 +13,11 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
-import { getBooks } from '@/db/crud/book';
 import { book } from '@/db/schema';
-import { Book } from '@/db/validators/book';
+import { Book } from '@/validations/book-validation';
 
 export async function ReadingSection() {
-  const books = await getBooks({
+  const books = await getBookAction({
     limit: 10,
     where: eq(book.bookStatus, 'reading'),
     order: desc(book.createdAt),

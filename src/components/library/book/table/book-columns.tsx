@@ -1,7 +1,7 @@
 import { createColumnHelper } from '@tanstack/react-table';
 
 import { DataTableFeatures } from '@/components/library/table-features';
-import { Book } from '@/db/validators/book';
+import { Book } from '@/validations/book-validation';
 
 const columnHelper = createColumnHelper<DataTableFeatures, Book>();
 export const columns = columnHelper.columns([

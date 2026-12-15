@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 
+import { deleteBookAction, getBookAction, updateBookAction } from '@/actions/book-action';
 import { BookCover } from '@/components/library/book/book-cover';
 import { BookDetail } from '@/components/library/book/book-detail';
 import { BookFormDialog } from '@/components/library/book/form/book-form-dialog';
@@ -38,8 +39,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { deleteBook, getBooks, updateBook } from '@/db/crud/book';
-import type { Book } from '@/db/validators/book';
+import type { Book } from '@/validations/book-validation';
 
 const SortOptions = [
   { label: 'Name A-Z', columnId: 'title', isDesc: false },
@@ -73,7 +73,7 @@ export function BookTable({ initialData, className }: BookTableProps) {
 
   const { data } = useQuery({
     queryKey: ['books'],
-    queryFn: () => getBooks(),
+    queryFn: () => getBookAction(),
     initialData,
   });
 
@@ -295,12 +295,12 @@ function BookList({ books }: { books: Book[] }) {
                         genreId: book.genre.id,
                         publisherId: book.publisher.id,
                       }}
-                      onSubmitAction={(values) => updateBook(book.id, values)}
+                      onSubmitAction={(values) => updateBookAction(book.id, values)}
                     />
                     <DeleteDialog
                       showIcon={true}
                       entityType="Book"
-                      onDeleteAction={() => deleteBook(book.id)}
+                      onDeleteAction={() => deleteBookAction(book.id)}
                       queryKey={['books']}
                     />
                   </TableCell>

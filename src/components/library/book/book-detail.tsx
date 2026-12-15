@@ -14,7 +14,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { Book } from '@/db/validators/book';
+import { Book } from '@/validations/book-validation';
 
 import { BookCover } from './book-cover';
 

@@ -1,7 +1,7 @@
 import { Ref } from 'react';
 import { InferInput, InferOutput } from 'valibot';
 
-import { bookSchema } from '@/db/validators/book';
+import { bookSchema } from '@/validations/book-validation';
 
 export interface BookFormDialogRef {
   openDialog: () => void;

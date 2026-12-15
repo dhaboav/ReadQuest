@@ -3,9 +3,9 @@
 import { useQuery } from '@tanstack/react-query';
 import { PolarAngleAxis, RadialBar, RadialBarChart } from 'recharts';
 
+import { getBookRead } from '@/actions/book-action';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { type ChartConfig, ChartContainer } from '@/components/ui/chart';
-import { getBookRead } from '@/db/crud/book';
 
 const chartConfig = {
   books: {

@@ -9,8 +9,8 @@ import {
   SquareLibraryIcon,
 } from 'lucide-react';
 
+import { getBookStats } from '@/actions/book-action';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { getBookStats } from '@/db/crud/book';
 
 export function ReadingStats() {
   const { data: bookStats, isLoading } = useQuery({
