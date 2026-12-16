@@ -10,6 +10,7 @@ import {
   LayoutListIcon,
   SearchIcon,
   SlidersHorizontalIcon,
+  XIcon,
 } from 'lucide-react';
 import { useState } from 'react';
 
@@ -22,7 +23,12 @@ import { columns } from '@/components/library/book/table/book-columns';
 import { features } from '@/components/library/table-features';
 import { DeleteDialog } from '@/components/shared/delete-dialog';
 import { Badge } from '@/components/ui/badge';
-import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from '@/components/ui/input-group';
 import {
   Select,
   SelectContent,
@@ -108,6 +114,11 @@ export function BookTable({ initialData, className }: BookTableProps) {
             />
             <InputGroupAddon>
               <SearchIcon />
+            </InputGroupAddon>
+            <InputGroupAddon align="inline-end">
+              <InputGroupButton onClick={() => table.setGlobalFilter('')}>
+                <XIcon className={cn('hidden', table.state.globalFilter && 'flex')} />
+              </InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
         </div>

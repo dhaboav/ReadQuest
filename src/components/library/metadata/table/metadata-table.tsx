@@ -3,7 +3,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { type SortingState, useTable } from '@tanstack/react-table';
 import { cn } from 'cn';
-import { ArrowUpDownIcon, SearchIcon } from 'lucide-react';
+import { ArrowUpDownIcon, SearchIcon, XIcon } from 'lucide-react';
 import { useState } from 'react';
 
 import { getAuthors } from '@/actions/author-action';
@@ -12,7 +12,12 @@ import { getPublishers } from '@/actions/publisher-action';
 import { createColumns } from '@/components/library/metadata/table/metadata-columns';
 import type { EntityType, MetadataItemTotalBook } from '@/components/library/metadata/types';
 import { features } from '@/components/library/table-features';
-import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from '@/components/ui/input-group';
 import {
   Select,
   SelectContent,
@@ -84,6 +89,11 @@ export function MetadataTable({ entityType, initialData }: MetadataTableProps) {
             />
             <InputGroupAddon>
               <SearchIcon />
+            </InputGroupAddon>
+            <InputGroupAddon align="inline-end">
+              <InputGroupButton onClick={() => table.setGlobalFilter('')}>
+                <XIcon className={cn('hidden', table.state.globalFilter && 'flex')} />
+              </InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
         </div>
