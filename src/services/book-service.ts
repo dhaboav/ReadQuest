@@ -1,6 +1,7 @@
 import * as v from 'valibot';
 
 import { bookRepository } from '@/repositories/book-repository';
+import { actionError, actionSuccess } from '@/utils/action-response';
 import { imageDelete, imageRenaming, imageSave } from '@/utils/image-service';
 import { bookInsertSchema, bookSchema, bookUpdateSchema } from '@/validations/book-validation';
 
@@ -22,10 +23,7 @@ export const bookService = {
       // Generate filename.
       if (image instanceof File && image.size > 0) {
         filename = imageRenaming(image);
-
-        if (!filename) {
-          return { success: false, message: 'Unsupported image type.' };
-        }
+        if (!filename) return actionError('Unsupported image type.');
       } else if (typeof image === 'string') {
         filename = image;
       }
@@ -35,36 +33,20 @@ export const bookService = {
         ...data,
         coverImg: filename,
       });
-
-      if (!parsed.success) {
-        return { success: false, message: 'Please enter valid input.' };
-      }
+      if (!parsed.success) return actionError('Please enter valid input.');
 
       // Save image.
       if (image instanceof File && image.size > 0 && filename) {
         const result = await imageSave(image, filename);
-
-        if (!result.success) {
-          return { success: false, message: result.message };
-        }
-
+        if (!result.success) return actionError(result.message);
         savedFilename = filename;
       }
-
       await bookRepository.create(parsed.output);
-      return { success: true, message: 'Book added successfully.' };
-    } catch (error) {
+      return actionSuccess('Book added successfully.');
+    } catch {
       // Clean up image if database insertion fails.
-      if (savedFilename) {
-        await imageDelete(savedFilename);
-      }
-
-      console.error('Failed to add book:', error);
-
-      return {
-        success: false,
-        message: 'Something went wrong. Please try again.',
-      };
+      if (savedFilename) await imageDelete(savedFilename);
+      return actionError('Something went wrong. Please try again.');
     }
   },
 
@@ -76,30 +58,17 @@ export const bookService = {
 
     try {
       const existingBook = await bookRepository.findById(id);
-      if (!existingBook) {
-        return { success: false, message: 'Book not found.' };
-      }
+      if (!existingBook) return actionError('Book not found.');
 
       // Generate new filename
       if (image instanceof File && image.size > 0) {
         const filename = imageRenaming(image);
-
-        if (!filename) {
-          return {
-            success: false,
-            message: 'Unsupported image type.',
-          };
-        }
-
+        if (!filename) return actionError('Unsupported image type.');
         coverImg = filename;
 
         // Save new image
         const result = await imageSave(image, filename);
-
-        if (!result.success) {
-          return { success: false, message: result.message };
-        }
-
+        if (!result.success) return actionError(result.message);
         savedFilename = filename;
       }
 
@@ -107,67 +76,37 @@ export const bookService = {
         ...data,
         coverImg,
       });
-
-      if (!parsed.success) {
-        throw new Error('Invalid book update data.');
-      }
+      if (!parsed.success) throw new Error('Invalid book update data.');
 
       const book = await bookRepository.update(id, parsed.output);
-
-      if (!book) {
-        throw new Error('Failed to update book.');
-      }
+      if (!book) throw new Error('Failed to update book.');
 
       // Delete old image
       if (savedFilename && existingBook.coverImg && existingBook.coverImg !== savedFilename) {
         const deleted = await imageDelete(existingBook.coverImg);
-
-        if (!deleted) {
-          console.error('Failed to delete old cover.');
-        }
+        if (!deleted) console.error('Failed to delete old cover.');
       }
 
-      return {
-        success: true,
-        message: 'Book updated successfully.',
-      };
-    } catch (error) {
+      return actionSuccess('Book updated successfully.');
+    } catch {
       // Cleanup new image if update fails
-      if (savedFilename) {
-        await imageDelete(savedFilename);
-      }
-
-      console.error('Failed to update book:', error);
-
-      return {
-        success: false,
-        message: 'Failed to update book.',
-      };
+      if (savedFilename) await imageDelete(savedFilename);
+      return actionError('Failed to update book.');
     }
   },
 
   async delete(id: number) {
     try {
       const book = await bookRepository.findById(id);
-
-      if (!book) {
-        return { success: false, message: 'Book not found.' };
-      }
+      if (!book) return actionError('Book not found.');
 
       const deletedBook = await bookRepository.delete(id);
+      if (!deletedBook) return actionError('Failed to delete book.');
 
-      if (!deletedBook) {
-        return { success: false, message: 'Failed to delete book.' };
-      }
-
-      if (book.coverImg) {
-        await imageDelete(book.coverImg);
-      }
-
-      return { success: true, message: 'Book deleted successfully.' };
-    } catch (error) {
-      console.error('Failed to delete book:', error);
-      return { success: false, message: 'Failed to delete book.' };
+      if (book.coverImg) await imageDelete(book.coverImg);
+      return actionSuccess('Book deleted successfully.');
+    } catch {
+      return actionError('Failed to delete book.');
     }
   },
 };

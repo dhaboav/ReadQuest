@@ -6,6 +6,9 @@ import { cn } from 'cn';
 import { ArrowUpDownIcon, SearchIcon } from 'lucide-react';
 import { useState } from 'react';
 
+import { getAuthors } from '@/actions/author-action';
+import { getGenres } from '@/actions/genre-action';
+import { getPublishers } from '@/actions/publisher-action';
 import { createColumns } from '@/components/library/metadata/table/metadata-columns';
 import type { EntityType, MetadataItemTotalBook } from '@/components/library/metadata/types';
 import { features } from '@/components/library/table-features';
@@ -25,9 +28,6 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { getAuthors } from '@/db/crud/author';
-import { getGenres } from '@/db/crud/genre';
-import { getPublishers } from '@/db/crud/publisher';
 
 const SortOptions = [
   { label: 'Name A-Z', columnId: 'name', isDesc: false },

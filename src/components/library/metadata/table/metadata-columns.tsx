@@ -1,27 +1,27 @@
 import { createColumnHelper } from '@tanstack/react-table';
 
+import { deleteAuthorAction, updateAuthorAction } from '@/actions/author-action';
+import { deleteGenreAction, updateGenreAction } from '@/actions/genre-action';
+import { deletePublisherAction, updatePublisherAction } from '@/actions/publisher-action';
 import { MetadataFormDialog } from '@/components/library/metadata/metadata-form-dialog';
 import type { EntityType, MetadataItemTotalBook } from '@/components/library/metadata/types';
 import { DataTableFeatures } from '@/components/library/table-features';
 import { DeleteDialog } from '@/components/shared/delete-dialog';
-import { deleteAuthor, updateAuthor } from '@/db/crud/author';
-import { deleteGenre, updateGenre } from '@/db/crud/genre';
-import { deletePublisher, updatePublisher } from '@/db/crud/publisher';
 
 const columnHelper = createColumnHelper<DataTableFeatures, MetadataItemTotalBook>();
 
 const actionMap = {
   authors: {
-    update: updateAuthor,
-    delete: deleteAuthor,
+    update: updateAuthorAction,
+    delete: deleteAuthorAction,
   },
   genres: {
-    update: updateGenre,
-    delete: deleteGenre,
+    update: updateGenreAction,
+    delete: deleteGenreAction,
   },
   publishers: {
-    update: updatePublisher,
-    delete: deletePublisher,
+    update: updatePublisherAction,
+    delete: deletePublisherAction,
   },
 };
 

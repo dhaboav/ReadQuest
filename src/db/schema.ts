@@ -1,4 +1,3 @@
-import { defineRelations } from 'drizzle-orm';
 import { integer, pgTable, snakeCase, text, timestamp, varchar } from 'drizzle-orm/pg-core';
 
 // Helper func
@@ -11,7 +10,7 @@ const timestamps = {
 };
 
 // Table Definition
-export const book = snakeCase.table('book', {
+const book = snakeCase.table('book', {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   title: varchar({ length: 255 }).notNull(),
   isbn: varchar({ length: 13 }).notNull().unique(),
@@ -34,38 +33,19 @@ export const book = snakeCase.table('book', {
   ...timestamps,
 });
 
-export const author = pgTable('author', {
+const author = pgTable('author', {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   name: text().notNull(),
 });
 
-export const genre = pgTable('genre', {
+const genre = pgTable('genre', {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   name: text().notNull().unique(),
 });
 
-export const publisher = pgTable('publisher', {
+const publisher = pgTable('publisher', {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   name: text().notNull().unique(),
 });
 
-// Relationship
-export const relations = defineRelations({ book, author, genre, publisher }, (r) => ({
-  book: {
-    author: r.one.author({
-      from: r.book.authorId,
-      to: r.author.id,
-    }),
-    genre: r.one.genre({
-      from: r.book.genreId,
-      to: r.genre.id,
-    }),
-    publisher: r.one.publisher({
-      from: r.book.publisherId,
-      to: r.publisher.id,
-    }),
-  },
-  authors: { books: r.many.book() },
-  genres: { books: r.many.book() },
-  publisher: { books: r.many.book() },
-}));
+export { book, genre, author, publisher };
