@@ -63,6 +63,10 @@ async function deleteBookAction(id: number) {
   return bookService.delete(id);
 }
 
+async function setFavoriteStatus(id: number, status: boolean) {
+  return await bookRepository.setFavorite(id, status);
+}
+
 export {
   createBookAction,
   updateBookAction,
@@ -71,4 +75,5 @@ export {
   getBookStats,
   getBookRead,
   getBookFormOptions,
+  setFavoriteStatus,
 };

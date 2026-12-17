@@ -10,6 +10,7 @@ import {
   LayoutListIcon,
   SearchIcon,
   SlidersHorizontalIcon,
+  StarIcon,
   XIcon,
 } from 'lucide-react';
 import { useState } from 'react';
@@ -23,6 +24,7 @@ import { columns } from '@/components/library/book/table/book-columns';
 import { features } from '@/components/library/table-features';
 import { DeleteDialog } from '@/components/shared/delete-dialog';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
   InputGroup,
   InputGroupAddon,
@@ -47,6 +49,8 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { Book } from '@/validations/book-validation';
 
+import { useFavoriteBook } from '../use-favorite-book';
+
 const SortOptions = [
   { label: 'Name A-Z', columnId: 'title', isDesc: false },
   { label: 'Name Z-A', columnId: 'title', isDesc: true },
@@ -56,6 +60,7 @@ const SortOptions = [
 
 const BOOKSTATUS = [
   { label: 'All', value: null },
+  { label: 'Favorites', value: 'favorite' },
   { label: 'Plan to Read', value: 'want' },
   { label: 'Reading', value: 'reading' },
   { label: 'Completed', value: 'completed' },
@@ -95,6 +100,7 @@ export function BookTable({ initialData, className }: BookTableProps) {
   const rows = table.getRowModel().rows;
   const isEmpty = rows.length === 0;
   const statusColumn = table.getColumn('bookStatus');
+  const favoriteColumn = table.getColumn('isFavorite');
   const selectedSort = SortOptions.find((option) =>
     sorting.some((s) => s.id === option.columnId && s.desc === option.isDesc),
   );
@@ -130,9 +136,15 @@ export function BookTable({ initialData, className }: BookTableProps) {
                 ...option,
                 value: option.value ?? 'all',
               }))}
-              value={(statusColumn?.getFilterValue() as string) ?? 'all'}
+              value={
+                favoriteColumn?.getFilterValue()
+                  ? 'favorite'
+                  : ((statusColumn?.getFilterValue() as string) ?? 'all')
+              }
               onValueChange={(value) => {
-                statusColumn?.setFilterValue(value === 'all' ? undefined : value);
+                const isFavorite = value === 'favorite';
+                statusColumn?.setFilterValue(value === 'all' || isFavorite ? undefined : value);
+                favoriteColumn?.setFilterValue(isFavorite ? true : undefined);
               }}
             >
               <SelectTrigger className="w-full md:max-w-40">
@@ -314,6 +326,8 @@ function BookList({ books }: { books: Book[] }) {
                       onDeleteAction={() => deleteBookAction(book.id)}
                       queryKey={['books']}
                     />
+
+                    <FavoriteButton book={book} />
                   </TableCell>
                 </TableRow>
               );
@@ -322,5 +336,25 @@ function BookList({ books }: { books: Book[] }) {
         </Table>
       </div>
     </div>
+  );
+}
+
+function FavoriteButton({ book }: { book: Book }) {
+  const { setFavorite, isPending } = useFavoriteBook();
+
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      disabled={isPending}
+      onClick={() =>
+        setFavorite({
+          id: book.id,
+          status: !book.isFavorite,
+        })
+      }
+    >
+      <StarIcon className={cn('stroke-favorite', book.isFavorite && 'fill-favorite')} />
+    </Button>
   );
 }

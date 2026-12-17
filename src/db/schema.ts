@@ -1,4 +1,12 @@
-import { integer, pgTable, snakeCase, text, timestamp, varchar } from 'drizzle-orm/pg-core';
+import {
+  boolean,
+  integer,
+  pgTable,
+  snakeCase,
+  text,
+  timestamp,
+  varchar,
+} from 'drizzle-orm/pg-core';
 
 // Helper func
 const timestamps = {
@@ -26,8 +34,9 @@ const book = snakeCase.table('book', {
     .references(() => publisher.id)
     .notNull(),
   publishedYear: integer().notNull(),
-  language: text(),
+  language: text().notNull(),
   bookStatus: text(),
+  isFavorite: boolean().default(false).notNull(),
   currentPage: integer(),
   description: text(),
   ...timestamps,

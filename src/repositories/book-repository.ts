@@ -83,6 +83,16 @@ export const bookRepository = {
 
     return result.currentBooks;
   },
+
+  async setFavorite(id: number, status: boolean): Promise<boolean> {
+    const result = await db
+      .update(books)
+      .set({ isFavorite: status })
+      .where(eq(books.id, id))
+      .returning({ id: books.id });
+
+    return result.length > 0;
+  },
 };
 
 // Helper

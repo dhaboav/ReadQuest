@@ -52,6 +52,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-destructive: var(--destructive);
+  --color-favorite: oklch(85.2% 0.199 91.936);
 }
 
 :root {

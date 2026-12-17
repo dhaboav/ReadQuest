@@ -23,6 +23,10 @@ export const columns = columnHelper.columns([
   columnHelper.accessor('bookStatus', {
     id: 'bookStatus',
   }),
+  columnHelper.accessor('isFavorite', {
+    id: 'isFavorite',
+    filterFn: (row, columnId, filterValue) => row.getValue<boolean>(columnId) === filterValue,
+  }),
   columnHelper.accessor('createdAt', {
     id: 'createdAt',
     sortFn: 'datetime',

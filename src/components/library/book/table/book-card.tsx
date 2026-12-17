@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import { EllipsisVerticalIcon, EyeIcon, PencilIcon, TrashIcon } from 'lucide-react';
+import { EllipsisVerticalIcon, EyeIcon, PencilIcon, StarIcon, TrashIcon } from 'lucide-react';
 import { useRef, useState } from 'react';
 
 import { deleteBookAction, updateBookAction } from '@/actions/book-action';
@@ -18,6 +18,8 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Book } from '@/validations/book-validation';
 
+import { useFavoriteBook } from '../use-favorite-book';
+
 const statusStyles = {
   reading: 'bg-blue-500/10 text-blue-500',
   completed: 'bg-green-500/10 text-green-500',
@@ -28,6 +30,7 @@ type BookStatus = keyof typeof statusStyles;
 
 export function BookCard({ book }: { book: Book }) {
   const [deleteOpen, setDeleteOpen] = useState(false);
+  const { setFavorite, isPending } = useFavoriteBook();
   const detailDialogRef = useRef<BookDetailRef>(null);
   const editDialogRef = useRef<BookFormDialogRef>(null);
 
@@ -84,6 +87,18 @@ export function BookCard({ book }: { book: Book }) {
               />
 
               <DropdownMenuContent align="end">
+                <DropdownMenuItem
+                  disabled={isPending}
+                  onClick={() =>
+                    setFavorite({
+                      id: book.id,
+                      status: !book.isFavorite,
+                    })
+                  }
+                >
+                  <StarIcon className={cn('stroke-favorite', book.isFavorite && 'fill-favorite')} />
+                  {book.isFavorite ? 'Unfavorite' : 'Favorite'}
+                </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => detailDialogRef.current?.openDialog()}>
                   <EyeIcon />
                   Detail
@@ -99,6 +114,10 @@ export function BookCard({ book }: { book: Book }) {
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
+
+          {book.isFavorite && (
+            <StarIcon className="fill-favorite stroke-favorite absolute right-2 bottom-2" />
+          )}
         </div>
 
         <div className="flex min-w-0 flex-col gap-3 pt-2">
